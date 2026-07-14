@@ -1,0 +1,2104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rio Grande do Sul Flood Risk Project</title>
+  <style>
+    :root {
+      --ink: #17212b;
+      --muted: #52616f;
+      --line: #d7dde3;
+      --soft: #f4f7f9;
+      --blue: #1f6f9f;
+      --orange: #d9480f;
+      --red: #b00020;
+      --green: #2b8a3e;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      font: 15px/1.55 Arial, Helvetica, sans-serif;
+      background: #ffffff;
+    }
+    header {
+      padding: 44px 56px 34px;
+      border-bottom: 1px solid var(--line);
+      background: linear-gradient(180deg, #f7fbff 0%, #ffffff 100%);
+    }
+    h1 {
+      margin: 0 0 12px;
+      font-size: 34px;
+      line-height: 1.12;
+      letter-spacing: 0;
+    }
+    .subtitle {
+      max-width: 980px;
+      color: var(--muted);
+      font-size: 17px;
+      margin: 0;
+    }
+    main {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 34px 28px 64px;
+    }
+    section {
+      padding: 28px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    h2 {
+      margin: 0 0 14px;
+      font-size: 24px;
+      letter-spacing: 0;
+    }
+    h3 {
+      margin: 22px 0 10px;
+      font-size: 18px;
+    }
+    p { max-width: 980px; }
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+      margin: 22px 0 10px;
+    }
+    .metric-card {
+      border: 1px solid var(--line);
+      background: var(--soft);
+      border-radius: 8px;
+      padding: 14px 16px;
+      min-height: 118px;
+    }
+    .metric-label {
+      color: var(--muted);
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+    }
+    .metric-value {
+      font-size: 30px;
+      font-weight: 700;
+      margin: 7px 0 4px;
+    }
+    .metric-note {
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(430px, 1fr));
+      gap: 22px;
+      align-items: start;
+      margin-top: 18px;
+    }
+    .figure {
+      margin: 0;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+      background: #fff;
+    }
+    .figure img {
+      width: 100%;
+      display: block;
+      background: #fff;
+    }
+    figcaption {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 12px 14px;
+      color: var(--muted);
+      border-top: 1px solid var(--line);
+      font-size: 13px;
+    }
+    figcaption strong { color: var(--ink); font-size: 14px; }
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0 24px;
+      font-size: 13px;
+    }
+    .data-table th {
+      text-align: left;
+      color: var(--muted);
+      background: var(--soft);
+      border-bottom: 1px solid var(--line);
+      padding: 8px;
+    }
+    .data-table td {
+      border-bottom: 1px solid #eef1f4;
+      padding: 8px;
+      vertical-align: top;
+    }
+    .callout {
+      border-left: 4px solid var(--orange);
+      background: #fff7ed;
+      padding: 12px 16px;
+      margin: 18px 0;
+      max-width: 980px;
+    }
+    .action-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 38px;
+      padding: 8px 12px;
+      border: 1px solid var(--blue);
+      border-radius: 6px;
+      color: #0b4f71;
+      background: #eef7fb;
+      font-weight: 700;
+      text-decoration: none;
+      margin: 8px 0 14px;
+    }
+    .action-link:hover { background: #dff0f8; }
+    .small {
+      color: var(--muted);
+      font-size: 13px;
+    }
+    footer {
+      color: var(--muted);
+      font-size: 13px;
+      padding-top: 22px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Predictive and Visual Flood Risk Analysis for Rio Grande do Sul</h1>
+    <p class="subtitle">A reproducible baseline that combines INMET weather observations, ANA river-level gauges, S2iD/Atlas hydrological disaster records, ONI climate signal, and IBGE municipal geography.</p>
+  </header>
+  <main>
+    <section>
+      <h2>Executive View</h2>
+      <p>The project now has four connected layers: a rare-event disaster-record baseline, official river-level enrichment from ANA, a secondary high-water hydrological model, and presentation-ready spatial/temporal visuals including a conceptual river-rise simulator.</p>
+      <div class="metrics">
+        <div class="metric-card">
+          <div class="metric-label">ANA gauge coverage</div>
+          <div class="metric-value">14/17</div>
+          <div class="metric-note">INMET station codes mapped to river-level series</div>
+        </div>
+        
+
+        <div class="metric-card">
+          <div class="metric-label">Labeled rows with river level</div>
+          <div class="metric-value">20.2%</div>
+          <div class="metric-note">Share of station-days with observed ANA cota</div>
+        </div>
+        
+
+        <div class="metric-card">
+          <div class="metric-label">Validation recall</div>
+          <div class="metric-value">70.4%</div>
+          <div class="metric-note">Flood-class recall at the selected threshold</div>
+        </div>
+        
+
+        <div class="metric-card">
+          <div class="metric-label">Test recall</div>
+          <div class="metric-value">30.3%</div>
+          <div class="metric-note">Out-of-time flood-class recall</div>
+        </div>
+        
+
+        <div class="metric-card">
+          <div class="metric-label">High-water test recall</div>
+          <div class="metric-value">68.9%</div>
+          <div class="metric-note">ANA cota-high target, next 3 days</div>
+        </div>
+        
+
+        <div class="metric-card">
+          <div class="metric-label">High-water test AP</div>
+          <div class="metric-value">58.6%</div>
+          <div class="metric-note">Average precision for the hydrological target</div>
+        </div>
+        
+
+        <div class="metric-card">
+          <div class="metric-label">Official flood-stage gauges</div>
+          <div class="metric-value">2/11</div>
+          <div class="metric-note">4 official sources registered; 2 not matched to modeled gauges</div>
+        </div>
+        
+
+        <div class="metric-card">
+          <div class="metric-label">Reviewed threshold sources</div>
+          <div class="metric-value">8</div>
+          <div class="metric-note">Official sources checked before applying or rejecting station thresholds</div>
+        </div>
+        
+
+        <div class="metric-card">
+          <div class="metric-label">May/2024 crest matches</div>
+          <div class="metric-value">5/6</div>
+          <div class="metric-note">Official SGB flood marks matched to modeled gauges</div>
+        </div>
+        
+
+        <div class="metric-card">
+          <div class="metric-label">ANA event exports</div>
+          <div class="metric-value">6</div>
+          <div class="metric-note">Highest local Guaiba/Porto Alegre May 2024 context peak: 535 cm</div>
+        </div>
+        
+
+        <div class="metric-card">
+          <div class="metric-label">Event station links</div>
+          <div class="metric-value">4</div>
+          <div class="metric-note">Candidate or cross-check relationships documented before feature integration</div>
+        </div>
+        
+
+        <div class="metric-card">
+          <div class="metric-label">Candidate context days</div>
+          <div class="metric-value">179</div>
+          <div class="metric-note">Event-context station-days that join to the current modeling table</div>
+        </div>
+        
+
+        <div class="metric-card">
+          <div class="metric-label">Modeled context train days</div>
+          <div class="metric-value">0</div>
+          <div class="metric-note">Historical/event-context rows already joinable before the training cutoff</div>
+        </div>
+        
+
+        <div class="metric-card">
+          <div class="metric-label">ServiceANA event history</div>
+          <div class="metric-value">5844</div>
+          <div class="metric-note">Official cache days before cutoff, staged for feature review</div>
+        </div>
+        
+
+        <div class="metric-card">
+          <div class="metric-label">Staged basin features</div>
+          <div class="metric-value">1461</div>
+          <div class="metric-note">Joinable historical context days before cutoff</div>
+        </div>
+        
+
+        <div class="metric-card">
+          <div class="metric-label">Basin experiment</div>
+          <div class="metric-value">+0.004</div>
+          <div class="metric-note">rejected keep staged not model feature</div>
+        </div>
+        
+
+        <div class="metric-card">
+          <div class="metric-label">May/2024 story stations</div>
+          <div class="metric-value">6</div>
+          <div class="metric-note">Stations included in the event-focused timeline figure</div>
+        </div>
+        
+
+        <div class="metric-card">
+          <div class="metric-label">Test false positives</div>
+          <div class="metric-value">596</div>
+          <div class="metric-note">Cost of prioritizing recall on a rare target</div>
+        </div>
+        
+
+        <div class="metric-card">
+          <div class="metric-label">Municipalities with records</div>
+          <div class="metric-value">494/497</div>
+          <div class="metric-note">IBGE municipalities with flood-related disaster records</div>
+        </div>
+        </div>
+      <div class="callout">
+        <strong>Key technical reading:</strong> the model prioritizes recall, which helps surface risk periods, but precision is still low. It should be presented as a risk-screening baseline, not an operational alert system.
+      </div>
+    </section>
+
+    <section>
+      <h2>Historical and Spatial Risk</h2>
+      <p>The municipal risk index blends recurrence of flood-related records, human impact, financial losses, and recency. The top municipality by this index is <strong>Cachoeira do Sul</strong>.</p>
+      <div class="grid">
+        
+    <figure class="figure">
+      <img src="figures/municipal_historical_flood_risk_map.png" alt="Municipal historical flood-risk map">
+      <figcaption><strong>Municipal historical flood-risk map</strong><span>IBGE municipal mesh joined to S2iD/Atlas hydrological disaster history.</span></figcaption>
+    </figure>
+    
+        
+    <figure class="figure">
+      <img src="figures/top_historical_flood_risk_municipalities.png" alt="Top municipalities by risk index">
+      <figcaption><strong>Top municipalities by risk index</strong><span>The index highlights recurrence and impact, not only raw event count.</span></figcaption>
+    </figure>
+    
+      </div>
+      <h3>Top municipalities</h3>
+      <table class="dataframe data-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Municipality</th>
+      <th>Records</th>
+      <th>People impacted</th>
+      <th>Losses BRL</th>
+      <th>Risk index</th>
+      <th>ANA gauges 25 km</th>
+      <th>Major lagoon km</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Cachoeira do Sul</td>
+      <td>25</td>
+      <td>644,633</td>
+      <td>R$ 753,635,775</td>
+      <td>97.475</td>
+      <td>14</td>
+      <td>122.7</td>
+    </tr>
+    <tr>
+      <td>Canguçu</td>
+      <td>21</td>
+      <td>253,121</td>
+      <td>R$ 313,107,732</td>
+      <td>96.303</td>
+      <td>0</td>
+      <td>41.7</td>
+    </tr>
+    <tr>
+      <td>Uruguaiana</td>
+      <td>19</td>
+      <td>317,386</td>
+      <td>R$ 593,876,130</td>
+      <td>96.172</td>
+      <td>0</td>
+      <td>400.5</td>
+    </tr>
+    <tr>
+      <td>São Sebastião do Caí</td>
+      <td>19</td>
+      <td>235,427</td>
+      <td>R$ 262,647,168</td>
+      <td>95.364</td>
+      <td>27</td>
+      <td>38.2</td>
+    </tr>
+    <tr>
+      <td>Alegrete</td>
+      <td>21</td>
+      <td>103,484</td>
+      <td>R$ 354,509,893</td>
+      <td>95.202</td>
+      <td>10</td>
+      <td>337.0</td>
+    </tr>
+    <tr>
+      <td>Santa Maria</td>
+      <td>20</td>
+      <td>1,711,648</td>
+      <td>R$ 106,534,936</td>
+      <td>95.010</td>
+      <td>9</td>
+      <td>215.5</td>
+    </tr>
+    <tr>
+      <td>Estrela</td>
+      <td>21</td>
+      <td>111,214</td>
+      <td>R$ 160,748,373</td>
+      <td>94.525</td>
+      <td>30</td>
+      <td>74.8</td>
+    </tr>
+    <tr>
+      <td>Eldorado do Sul</td>
+      <td>18</td>
+      <td>147,276</td>
+      <td>R$ 198,898,431</td>
+      <td>94.212</td>
+      <td>30</td>
+      <td>0.0</td>
+    </tr>
+    <tr>
+      <td>Camaquã</td>
+      <td>18</td>
+      <td>99,460</td>
+      <td>R$ 213,242,068</td>
+      <td>93.414</td>
+      <td>7</td>
+      <td>0.0</td>
+    </tr>
+    <tr>
+      <td>Rosário do Sul</td>
+      <td>17</td>
+      <td>98,295</td>
+      <td>R$ 359,187,203</td>
+      <td>93.313</td>
+      <td>8</td>
+      <td>253.3</td>
+    </tr>
+    <tr>
+      <td>Itaqui</td>
+      <td>18</td>
+      <td>63,472</td>
+      <td>R$ 801,805,721</td>
+      <td>93.162</td>
+      <td>3</td>
+      <td>414.4</td>
+    </tr>
+    <tr>
+      <td>Montenegro</td>
+      <td>17</td>
+      <td>143,638</td>
+      <td>R$ 126,033,307</td>
+      <td>92.990</td>
+      <td>19</td>
+      <td>19.2</td>
+    </tr>
+  </tbody>
+</table>
+    </section>
+
+    <section>
+      <h2>River Levels and Monitoring Coverage</h2>
+      <p>ANA river-level series now cover most INMET station codes used by the model. Passo Fundo remains the main gap in the current extraction.</p>
+      <div class="grid">
+        
+    <figure class="figure">
+      <img src="figures/station_river_level_coverage.png" alt="ANA river-level coverage by INMET station">
+      <figcaption><strong>ANA river-level coverage by INMET station</strong><span>Coverage varies by station and period, so missing river levels are still imputed during modeling.</span></figcaption>
+    </figure>
+    
+        
+    <figure class="figure">
+      <img src="figures/rain_river_target_timeline.png" alt="Rain, river level, and near-term flood-risk labels">
+      <figcaption><strong>Rain, river level, and near-term flood-risk labels</strong><span>A combined view of antecedent precipitation, ANA river cota, and proxy flood-risk labels.</span></figcaption>
+    </figure>
+    
+      </div>
+      <h3>Station context</h3>
+      <table class="dataframe data-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Station</th>
+      <th>Municipality</th>
+      <th>Mapped river</th>
+      <th>River coverage</th>
+      <th>Flood target days</th>
+      <th>Gauge distance km</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>B817</td>
+      <td>CAXIAS DO SUL</td>
+      <td>RIO CAI</td>
+      <td>100.0%</td>
+      <td>0</td>
+      <td>48.2</td>
+    </tr>
+    <tr>
+      <td>B818</td>
+      <td>CAXIAS DO SUL</td>
+      <td>RIO CAI</td>
+      <td>100.0%</td>
+      <td>0</td>
+      <td>15.5</td>
+    </tr>
+    <tr>
+      <td>B841</td>
+      <td>TORRES</td>
+      <td>RIO TRES FORQUILHAS</td>
+      <td>100.0%</td>
+      <td>0</td>
+      <td>29.8</td>
+    </tr>
+    <tr>
+      <td>B827</td>
+      <td>BAGE</td>
+      <td>RIO NEGRO</td>
+      <td>79.3%</td>
+      <td>0</td>
+      <td>19.8</td>
+    </tr>
+    <tr>
+      <td>B807</td>
+      <td>PORTO ALEGRE</td>
+      <td>RIO GUAIBA</td>
+      <td>70.7%</td>
+      <td>18</td>
+      <td>7.7</td>
+    </tr>
+    <tr>
+      <td>B825</td>
+      <td>PORTO ALEGRE</td>
+      <td>RIO GUAIBA</td>
+      <td>66.5%</td>
+      <td>3</td>
+      <td>7.7</td>
+    </tr>
+    <tr>
+      <td>A852</td>
+      <td>SAO LUIZ GONZAGA</td>
+      <td>RIO PIRATINI</td>
+      <td>31.7%</td>
+      <td>15</td>
+      <td>18.5</td>
+    </tr>
+    <tr>
+      <td>A827</td>
+      <td>BAGE</td>
+      <td>RIO NEGRO</td>
+      <td>29.3%</td>
+      <td>30</td>
+      <td>16.1</td>
+    </tr>
+    <tr>
+      <td>A809</td>
+      <td>URUGUAIANA</td>
+      <td>RIO URUGUAI</td>
+      <td>28.1%</td>
+      <td>51</td>
+      <td>10.2</td>
+    </tr>
+    <tr>
+      <td>A840</td>
+      <td>BENTO GONCALVES</td>
+      <td>RIO DAS ANTAS</td>
+      <td>25.3%</td>
+      <td>18</td>
+      <td>17.7</td>
+    </tr>
+    <tr>
+      <td>A802</td>
+      <td>RIO GRANDE</td>
+      <td>LAGOA DOS PATOS</td>
+      <td>23.1%</td>
+      <td>21</td>
+      <td>10.0</td>
+    </tr>
+    <tr>
+      <td>A808</td>
+      <td>TORRES</td>
+      <td>RIO TRES FORQUILHAS</td>
+      <td>21.2%</td>
+      <td>12</td>
+      <td>38.9</td>
+    </tr>
+    <tr>
+      <td>A803</td>
+      <td>SANTA MARIA</td>
+      <td>RIO VACACAI MIRIM</td>
+      <td>11.8%</td>
+      <td>57</td>
+      <td>35.0</td>
+    </tr>
+    <tr>
+      <td>A801</td>
+      <td>PORTO ALEGRE</td>
+      <td>ARROIO DILUVIO</td>
+      <td>10.2%</td>
+      <td>36</td>
+      <td>2.2</td>
+    </tr>
+    <tr>
+      <td>A839</td>
+      <td>PASSO FUNDO</td>
+      <td>NaN</td>
+      <td>0.0%</td>
+      <td>6</td>
+      <td>-</td>
+    </tr>
+  </tbody>
+</table>
+    </section>
+
+    <section>
+      <h2>Water and Gauge Exposure</h2>
+      <p>The spatial layer now separates the two major lagoon polygons from the 497 real municipalities. It also adds distance from each municipality polygon to the nearest ANA fluviometric gauge, gauge counts near the municipal centroid, and distance to Lagoa dos Patos or Lagoa Mirim.</p>
+      <div class="grid">
+        
+    <figure class="figure">
+      <img src="figures/flood_records_vs_nearest_ana_gauge_distance.png" alt="Flood records vs. nearest ANA gauge distance">
+      <figcaption><strong>Flood records vs. nearest ANA gauge distance</strong><span>The weak correlation shows that proximity to monitored river systems alone does not explain historical recurrence.</span></figcaption>
+    </figure>
+    
+        
+    <figure class="figure">
+      <img src="figures/ana_gauge_exposure_map.png" alt="ANA gauge exposure map">
+      <figcaption><strong>ANA gauge exposure map</strong><span>Number of ANA fluviometric gauges within 25 km of the municipal centroid.</span></figcaption>
+    </figure>
+    
+        
+    <figure class="figure">
+      <img src="figures/flood_records_vs_ana_gauge_exposure.png" alt="Flood records vs. ANA gauge exposure">
+      <figcaption><strong>Flood records vs. ANA gauge exposure</strong><span>Gauge density is useful context, but not a standalone predictor of municipal damage history.</span></figcaption>
+    </figure>
+    
+        
+    <figure class="figure">
+      <img src="figures/major_lagoon_distance_map.png" alt="Distance to major lagoon water bodies">
+      <figcaption><strong>Distance to major lagoon water bodies</strong><span>Distance to Lagoa dos Patos or Lagoa Mirim, using the lagoon polygons present in the IBGE mesh.</span></figcaption>
+    </figure>
+    
+        
+    <figure class="figure">
+      <img src="figures/municipal_flood_event_count_map.png" alt="Flood-related event count map">
+      <figcaption><strong>Flood-related event count map</strong><span>Raw event recurrence by municipality, before impact-weighted scoring.</span></figcaption>
+    </figure>
+    
+      </div>
+    </section>
+
+    <section>
+      <h2>Hydrological High-Water Forecast</h2>
+      <p>The secondary model predicts whether the mapped ANA gauge will exceed its station-specific effective high-water threshold in the next 3 days. Where an official SGB flood-stage cota is documented, that official cota is used. Other gauges still fall back to the 95th percentile of the gauge's training-period river level history.</p>
+      <p class="small">Current official-threshold coverage: 2 of 11 modeled ANA gauges. The registry contains 4 official threshold sources; 2 are documented but not applied because their station code is not currently modeled. Statistical fallback thresholds remain proxies and are clearly marked in the tables.</p>
+      <p>The current best validation model for this hydrological target is <strong>Random Forest</strong>.</p>
+      <div class="grid">
+        
+    <figure class="figure">
+      <img src="figures/river_high_water_precision_recall_curve.png" alt="High-water precision-recall curve">
+      <figcaption><strong>High-water precision-recall curve</strong><span>The hydrological target is less sparse than disaster records and gives a clearer predictive signal.</span></figcaption>
+    </figure>
+    
+        
+    <figure class="figure">
+      <img src="figures/river_high_water_test_confusion_matrix.png" alt="High-water test confusion matrix">
+      <figcaption><strong>High-water test confusion matrix</strong><span>Out-of-time performance for next-3-day high-water exceedance.</span></figcaption>
+    </figure>
+    
+        
+    <figure class="figure">
+      <img src="figures/river_high_water_threshold_context.png" alt="High-water threshold context">
+      <figcaption><strong>High-water threshold context</strong><span>Maximum observed cota compared with statistical and effective thresholds.</span></figcaption>
+    </figure>
+    
+        
+    <figure class="figure">
+      <img src="figures/river_high_water_probability_timeline.png" alt="High-water probability timeline">
+      <figcaption><strong>High-water probability timeline</strong><span>Predicted probability compared with observed cota and the high-water threshold for a representative station.</span></figcaption>
+    </figure>
+    
+      </div>
+      <h3>Hydrological metrics</h3>
+      <table class="dataframe data-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th>split</th>
+      <th>rows</th>
+      <th>positives</th>
+      <th>precision_high_water</th>
+      <th>recall_high_water</th>
+      <th>f1_high_water</th>
+      <th>average_precision</th>
+      <th>false_positives</th>
+      <th>false_negatives</th>
+      <th>true_positives</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>test</td>
+      <td>2,225</td>
+      <td>122</td>
+      <td>27.0%</td>
+      <td>68.9%</td>
+      <td>38.8%</td>
+      <td>58.6%</td>
+      <td>227</td>
+      <td>38</td>
+      <td>84</td>
+    </tr>
+    <tr>
+      <td>validation</td>
+      <td>2,150</td>
+      <td>227</td>
+      <td>44.1%</td>
+      <td>80.2%</td>
+      <td>56.9%</td>
+      <td>75.9%</td>
+      <td>231</td>
+      <td>45</td>
+      <td>182</td>
+    </tr>
+  </tbody>
+</table>
+      <h3>Latest high-water ranking</h3>
+      <table class="dataframe data-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Date</th>
+      <th>Age days</th>
+      <th>Freshness</th>
+      <th>Station</th>
+      <th>Municipality</th>
+      <th>River</th>
+      <th>River cm</th>
+      <th>Effective cm</th>
+      <th>Threshold source</th>
+      <th>Official flood cm</th>
+      <th>Margin cm</th>
+      <th>High-water probability</th>
+      <th>Flag</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>2025-12-31</td>
+      <td>151</td>
+      <td>stale_32_180_days</td>
+      <td>B841</td>
+      <td>TORRES</td>
+      <td>RIO TRES FORQUILHAS</td>
+      <td>254.0</td>
+      <td>298.0</td>
+      <td>statistical_train_95th_percentile</td>
+      <td>-</td>
+      <td>-44.0</td>
+      <td>27.2%</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <td>2025-12-31</td>
+      <td>151</td>
+      <td>stale_32_180_days</td>
+      <td>A802</td>
+      <td>RIO GRANDE</td>
+      <td>LAGOA DOS PATOS</td>
+      <td>86.0</td>
+      <td>108.0</td>
+      <td>statistical_train_95th_percentile</td>
+      <td>-</td>
+      <td>-22.0</td>
+      <td>22.2%</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <td>2025-12-31</td>
+      <td>151</td>
+      <td>stale_32_180_days</td>
+      <td>B817</td>
+      <td>CAXIAS DO SUL</td>
+      <td>RIO CAI</td>
+      <td>141.0</td>
+      <td>233.1</td>
+      <td>statistical_train_95th_percentile</td>
+      <td>-</td>
+      <td>-92.1</td>
+      <td>13.5%</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>2025-12-31</td>
+      <td>151</td>
+      <td>stale_32_180_days</td>
+      <td>A801</td>
+      <td>PORTO ALEGRE</td>
+      <td>ARROIO DILUVIO</td>
+      <td>42.0</td>
+      <td>88.8</td>
+      <td>statistical_train_95th_percentile</td>
+      <td>-</td>
+      <td>-46.8</td>
+      <td>11.9%</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>2025-12-31</td>
+      <td>151</td>
+      <td>stale_32_180_days</td>
+      <td>B818</td>
+      <td>CAXIAS DO SUL</td>
+      <td>RIO CAI</td>
+      <td>190.0</td>
+      <td>470.0</td>
+      <td>official_sgb_flood_stage</td>
+      <td>470.0</td>
+      <td>-280.0</td>
+      <td>7.6%</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>2025-12-31</td>
+      <td>151</td>
+      <td>stale_32_180_days</td>
+      <td>B825</td>
+      <td>PORTO ALEGRE</td>
+      <td>RIO GUAIBA</td>
+      <td>82.0</td>
+      <td>168.0</td>
+      <td>statistical_train_95th_percentile</td>
+      <td>-</td>
+      <td>-86.0</td>
+      <td>1.8%</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>2025-12-31</td>
+      <td>151</td>
+      <td>stale_32_180_days</td>
+      <td>B827</td>
+      <td>BAGE</td>
+      <td>RIO NEGRO</td>
+      <td>210.0</td>
+      <td>480.0</td>
+      <td>statistical_train_95th_percentile</td>
+      <td>-</td>
+      <td>-270.0</td>
+      <td>1.7%</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>2025-12-31</td>
+      <td>151</td>
+      <td>stale_32_180_days</td>
+      <td>A827</td>
+      <td>BAGE</td>
+      <td>RIO NEGRO</td>
+      <td>210.0</td>
+      <td>480.0</td>
+      <td>statistical_train_95th_percentile</td>
+      <td>-</td>
+      <td>-270.0</td>
+      <td>0.8%</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>2025-10-31</td>
+      <td>212</td>
+      <td>stale_over_180_days</td>
+      <td>A809</td>
+      <td>URUGUAIANA</td>
+      <td>RIO URUGUAI</td>
+      <td>465.0</td>
+      <td>850.0</td>
+      <td>official_sgb_flood_stage</td>
+      <td>850.0</td>
+      <td>-385.0</td>
+      <td>11.6%</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>2025-10-31</td>
+      <td>212</td>
+      <td>stale_over_180_days</td>
+      <td>A852</td>
+      <td>SAO LUIZ GONZAGA</td>
+      <td>RIO PIRATINI</td>
+      <td>230.0</td>
+      <td>607.0</td>
+      <td>statistical_train_95th_percentile</td>
+      <td>-</td>
+      <td>-377.0</td>
+      <td>3.1%</td>
+      <td>0</td>
+    </tr>
+  </tbody>
+</table>
+      <h3>Official threshold audit</h3>
+      <table class="dataframe data-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th>ANA/RHN code</th>
+      <th>Official station</th>
+      <th>River</th>
+      <th>Flood cm</th>
+      <th>Matched</th>
+      <th>Integrated</th>
+      <th>Decision</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>77150000</td>
+      <td>URUGUAIANA</td>
+      <td>RIO URUGUAI</td>
+      <td>850.0</td>
+      <td>True</td>
+      <td>True</td>
+      <td>integrated_matching_station</td>
+    </tr>
+    <tr>
+      <td>87160000</td>
+      <td>NOVA PALMIRA</td>
+      <td>RIO CAI</td>
+      <td>470.0</td>
+      <td>True</td>
+      <td>True</td>
+      <td>integrated_matching_station</td>
+    </tr>
+    <tr>
+      <td>86510000</td>
+      <td>MUCUM</td>
+      <td>RIO TAQUARI</td>
+      <td>1,800.0</td>
+      <td>False</td>
+      <td>False</td>
+      <td>not_integrated_station_not_modeled</td>
+    </tr>
+    <tr>
+      <td>87444000</td>
+      <td>USINA DO GASOMETRO</td>
+      <td>RIO GUAIBA</td>
+      <td>360.0</td>
+      <td>False</td>
+      <td>False</td>
+      <td>not_integrated_station_not_modeled</td>
+    </tr>
+  </tbody>
+</table>
+      <h3>Official threshold source review</h3>
+      <p class="small">Reviewed official sources are applied only when they provide station-specific operating thresholds for a matching modeled ANA/RHN gauge. Event crest marks and flood-frequency levels remain validation context.</p>
+      <table class="dataframe data-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Source</th>
+      <th>Candidate codes</th>
+      <th>Modeled codes</th>
+      <th>Reference type</th>
+      <th>Decision</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>ANA/SNIRH HidroTelemetria Cotas de Referencia Map Layer</td>
+      <td>77150000,86472000,87150000,87160000,87450100,87460120</td>
+      <td>77150000,86472000,87150000,87160000,87450100,87460120</td>
+      <td>reference_status_layer_no_numeric_thresholds</td>
+      <td>not_integrated_no_numeric_threshold_values</td>
+    </tr>
+    <tr>
+      <td>SGB/SACE Rio Cai Operation Report 2020</td>
+      <td>87170000,87270000,87160000,87150000</td>
+      <td>87160000</td>
+      <td>sace_attention_alert_flood_thresholds</td>
+      <td>integrated_matching_station</td>
+    </tr>
+    <tr>
+      <td>SGB/RIGEO Rio Cai Floodplain Mapping Report</td>
+      <td>87170000,87270000</td>
+      <td>NaN</td>
+      <td>frequency_levels_and_floodplain_maps_not_alert_thresholds</td>
+      <td>not_integrated_station_codes_not_currently_modeled</td>
+    </tr>
+    <tr>
+      <td>SGB/RIGEO Mucum/Taquari SACE Threshold Article</td>
+      <td>86510000</td>
+      <td>NaN</td>
+      <td>sace_attention_alert_flood_thresholds</td>
+      <td>registered_unmatched_not_applied</td>
+    </tr>
+    <tr>
+      <td>SGB/RIGEO May 2024 Official Flood Marks Technical Note</td>
+      <td>86472000,86510000,87150000,87160000,87309000,87460120</td>
+      <td>86472000,87150000,87160000,87309000,87460120</td>
+      <td>event_crest_benchmark_not_flood_stage_threshold</td>
+      <td>used_as_event_benchmark_not_threshold</td>
+    </tr>
+    <tr>
+      <td>SGB/SACE Guaiba Public App and Portal Popup</td>
+      <td>87460120</td>
+      <td>87460120</td>
+      <td>public_monitoring_app_no_numeric_threshold_table</td>
+      <td>not_integrated_no_numeric_threshold_values</td>
+    </tr>
+    <tr>
+      <td>SGB/SACE Guaiba Bulletin 2025-07-04 15h</td>
+      <td>87444000</td>
+      <td>NaN</td>
+      <td>sace_alert_flood_thresholds_different_station</td>
+      <td>registered_unmatched_not_applied</td>
+    </tr>
+    <tr>
+      <td>Defesa Civil RS / SEMA RS Niveis dos Rios Power BI</td>
+      <td>87460120,87444000</td>
+      <td>87460120</td>
+      <td>public_powerbi_dashboard_no_machine_readable_threshold_table</td>
+      <td>not_integrated_no_machine_readable_threshold_values</td>
+    </tr>
+  </tbody>
+</table>
+      <h3>May 2024 event timeline</h3>
+      <p class="small">This figure combines antecedent rainfall, modeled ANA cota, hydrological high-water probability, and disaster-record timing for priority stations. Local ANA event-context cotas are shown only as validation context where station relationships are documented.</p>
+      
+    <figure class="figure">
+      <img src="figures/may_2024_event_context_timeline.png" alt="May 2024 flood event context timeline">
+      <figcaption><strong>May 2024 flood event context timeline</strong><span>Panel values are normalized for readability; the table below preserves the physical mm/cm/probability summaries.</span></figcaption>
+    </figure>
+    
+      <table class="dataframe data-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Station</th>
+      <th>Panel</th>
+      <th>Max 7d rain mm</th>
+      <th>Max modeled cota cm</th>
+      <th>High threshold cm</th>
+      <th>Max event context cm</th>
+      <th>Max high-water prob.</th>
+      <th>Flood target days</th>
+      <th>Same-day records</th>
+      <th>Limitation</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>B807</td>
+      <td>Porto Alegre / Guaiba</td>
+      <td>344.6</td>
+      <td>234.0</td>
+      <td>168.0</td>
+      <td>535.0</td>
+      <td>16.9%</td>
+      <td>3</td>
+      <td>1</td>
+      <td>event_context_validation_only_not_training_feature</td>
+    </tr>
+    <tr>
+      <td>A840</td>
+      <td>Bento Goncalves / Taquari context</td>
+      <td>600.4</td>
+      <td>2,582.0</td>
+      <td>750.0</td>
+      <td>2,557.0</td>
+      <td>34.8%</td>
+      <td>3</td>
+      <td>1</td>
+      <td>event_context_validation_only_not_training_feature</td>
+    </tr>
+    <tr>
+      <td>A803</td>
+      <td>Santa Maria</td>
+      <td>486.8</td>
+      <td>850.0</td>
+      <td>509.6</td>
+      <td>-</td>
+      <td>97.5%</td>
+      <td>3</td>
+      <td>1</td>
+      <td>modeled_daily_ana_series_only</td>
+    </tr>
+    <tr>
+      <td>A827</td>
+      <td>Bage</td>
+      <td>143.8</td>
+      <td>606.0</td>
+      <td>480.0</td>
+      <td>-</td>
+      <td>96.6%</td>
+      <td>3</td>
+      <td>1</td>
+      <td>modeled_daily_ana_series_only</td>
+    </tr>
+    <tr>
+      <td>A809</td>
+      <td>Uruguaiana</td>
+      <td>35.0</td>
+      <td>1,218.0</td>
+      <td>850.0</td>
+      <td>-</td>
+      <td>94.5%</td>
+      <td>3</td>
+      <td>1</td>
+      <td>modeled_daily_ana_series_only</td>
+    </tr>
+    <tr>
+      <td>A852</td>
+      <td>Sao Luiz Gonzaga</td>
+      <td>142.0</td>
+      <td>1,145.0</td>
+      <td>607.0</td>
+      <td>-</td>
+      <td>98.7%</td>
+      <td>3</td>
+      <td>1</td>
+      <td>modeled_daily_ana_series_only</td>
+    </tr>
+  </tbody>
+</table>
+      <h3>May 2024 official crest audit</h3>
+      <p class="small">These are official SGB flood marks for the May 2024 event. They are used as event benchmarks, not as flood-stage thresholds.</p>
+      <table class="dataframe data-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th>ANA/RHN code</th>
+      <th>Official station</th>
+      <th>Official crest cm</th>
+      <th>Matched</th>
+      <th>INMET stations</th>
+      <th>Effective threshold cm</th>
+      <th>ANA May max cm</th>
+      <th>ANA max date</th>
+      <th>Gap cm</th>
+      <th>Coverage flag</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>86472000</td>
+      <td>LINHA JOSE JULIO</td>
+      <td>2,582.0</td>
+      <td>True</td>
+      <td>A840</td>
+      <td>750.0</td>
+      <td>2,582.0</td>
+      <td>2024-05-01</td>
+      <td>0.0</td>
+      <td>very_sparse_local_may_2024_series</td>
+    </tr>
+    <tr>
+      <td>86510000</td>
+      <td>MUCUM</td>
+      <td>2,600.0</td>
+      <td>False</td>
+      <td>NaN</td>
+      <td>-</td>
+      <td>-</td>
+      <td>NaN</td>
+      <td>-</td>
+      <td>no_local_may_2024_series</td>
+    </tr>
+    <tr>
+      <td>87150000</td>
+      <td>LINHA GONZAGA</td>
+      <td>932.0</td>
+      <td>True</td>
+      <td>B817</td>
+      <td>233.1</td>
+      <td>932.0</td>
+      <td>2024-05-02</td>
+      <td>0.0</td>
+      <td>very_sparse_local_may_2024_series</td>
+    </tr>
+    <tr>
+      <td>87160000</td>
+      <td>NOVA PALMIRA</td>
+      <td>1,078.0</td>
+      <td>True</td>
+      <td>B818</td>
+      <td>470.0</td>
+      <td>1,078.0</td>
+      <td>2024-05-02</td>
+      <td>0.0</td>
+      <td>available_daily_series_reaches_official_crest</td>
+    </tr>
+    <tr>
+      <td>87309000</td>
+      <td>ITATI</td>
+      <td>743.0</td>
+      <td>True</td>
+      <td>A808,B841</td>
+      <td>298.0</td>
+      <td>743.0</td>
+      <td>2024-05-02</td>
+      <td>0.0</td>
+      <td>available_daily_series_reaches_official_crest</td>
+    </tr>
+    <tr>
+      <td>87460120</td>
+      <td>IPANEMA</td>
+      <td>397.0</td>
+      <td>True</td>
+      <td>B807,B825</td>
+      <td>168.0</td>
+      <td>234.0</td>
+      <td>2024-05-03</td>
+      <td>163.0</td>
+      <td>official_crest_above_available_daily_series</td>
+    </tr>
+  </tbody>
+</table>
+      <h3>Official source access audit</h3>
+      <table class="dataframe data-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Source</th>
+      <th>Purpose</th>
+      <th>Tested</th>
+      <th>Result</th>
+      <th>Integrated</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>SGB SACE Guaiba DWR point-monitoring services</td>
+      <td>Try to resolve the Ipanema/Guaiba May 2024 daily-series peak gap with higher-frequency official SGB/SACE data</td>
+      <td>2026-06-20</td>
+      <td>Redirected to index.jsp instead of returning raw point data</td>
+      <td>False</td>
+    </tr>
+    <tr>
+      <td>ANA/SNIRH HidroTelemetria Cotas de Referencia ArcGIS layer</td>
+      <td>Check whether the public ANA reference-level map exposes numeric station threshold values for currently modeled gauges</td>
+      <td>2026-06-20</td>
+      <td>Returned 7 matching records for 6 modeled station codes but only latest level/status fields were exposed; no numeric attention/alert/flood reference fields were available</td>
+      <td>False</td>
+    </tr>
+    <tr>
+      <td>SGB SACE Guaiba portal popup and public scripts</td>
+      <td>Check whether the official 2025 SGB/SACE Guaiba public app exposes numeric alert/flood-stage reference levels for Ipanema/Guaiba or other modeled gauges</td>
+      <td>2026-06-21</td>
+      <td>The SGB basin index routes Guaiba monitoring to the public app and the scripts expose DWR services for alerts reports and monitoring points but no anonymous numeric attention alert flood or severe-flood reference table was found</td>
+      <td>False</td>
+    </tr>
+    <tr>
+      <td>Defesa Civil RS / SEMA RS Niveis dos Rios Power BI</td>
+      <td>Check whether the official state river-level dashboard exposes machine-readable numeric alert/flood-stage reference levels for Guaiba/Ipanema</td>
+      <td>2026-06-21</td>
+      <td>Defesa Civil RS links to the SEMA Niveis dos Rios 2025 dashboard and the final anonymous Power BI URL resolves, but direct anonymous metadata access to the report model returned HTTP 403; no machine-readable station threshold table was retrieved</td>
+      <td>False</td>
+    </tr>
+  </tbody>
+</table>
+      <h3>ANA flood-event station exports</h3>
+      <p class="small">These local ANA exports provide high-frequency May 2024 event validation. They are not directly merged into the current model target because their station codes are mostly different from the current nearest-gauge mapping.</p>
+      <table class="dataframe data-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th>ANA/RHN code</th>
+      <th>Station</th>
+      <th>Basin/context</th>
+      <th>Local file</th>
+      <th>Official URL</th>
+      <th>May peak cm</th>
+      <th>Peak datetime</th>
+      <th>Official flood cm</th>
+      <th>Official crest cm</th>
+      <th>Gap cm</th>
+      <th>Validation decision</th>
+      <th>Model integration</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>86510000</td>
+      <td>MUCUM</td>
+      <td>Rio Taquari</td>
+      <td>taquari.xls</td>
+      <td>https://www.snirh.gov.br/hidrotelemetria/Estacoes.aspx</td>
+      <td>2,557.0</td>
+      <td>2024-05-02 07:30:00</td>
+      <td>1,800.0</td>
+      <td>2,600.0</td>
+      <td>43.0</td>
+      <td>event_export_validates_official_crest_within_100cm</td>
+      <td>validation_only_station_not_currently_modeled</td>
+    </tr>
+    <tr>
+      <td>85900000</td>
+      <td>RIO PARDO</td>
+      <td>Rio Jacui</td>
+      <td>jacui.xls</td>
+      <td>https://www.snirh.gov.br/hidrotelemetria/Estacoes.aspx</td>
+      <td>2,004.0</td>
+      <td>2024-05-05 19:00:00</td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>event_export_context_only_no_registered_official_crest</td>
+      <td>validation_only_station_not_currently_modeled</td>
+    </tr>
+    <tr>
+      <td>87270000</td>
+      <td>PASSO MONTENEGRO</td>
+      <td>Rio Cai</td>
+      <td>cai.xls</td>
+      <td>https://www.snirh.gov.br/hidrotelemetria/Estacoes.aspx</td>
+      <td>901.0</td>
+      <td>2024-05-01 07:30:00</td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>event_export_context_only_no_registered_official_crest</td>
+      <td>validation_only_station_not_currently_modeled</td>
+    </tr>
+    <tr>
+      <td>87380000</td>
+      <td>CAMPO BOM</td>
+      <td>Rio dos Sinos</td>
+      <td>sinos.xls</td>
+      <td>https://www.snirh.gov.br/hidrotelemetria/Estacoes.aspx</td>
+      <td>856.0</td>
+      <td>2024-05-03 21:00:00</td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>event_export_context_only_no_registered_official_crest</td>
+      <td>validation_only_station_not_currently_modeled</td>
+    </tr>
+    <tr>
+      <td>87444000</td>
+      <td>USINA DO GASOMETRO</td>
+      <td>Guaiba / Porto Alegre</td>
+      <td>usina_gasometro.txt</td>
+      <td>https://www.snirh.gov.br/hidrotelemetria/Estacoes.aspx</td>
+      <td>535.0</td>
+      <td>2024-05-05 05:30:00</td>
+      <td>360.0</td>
+      <td>-</td>
+      <td>-</td>
+      <td>event_export_validates_guaiba_peak_context_not_ipanema_station</td>
+      <td>validation_only_station_not_currently_modeled</td>
+    </tr>
+    <tr>
+      <td>87450004</td>
+      <td>CAIS MAUA C6</td>
+      <td>Guaiba / Porto Alegre</td>
+      <td>cais_maua_c6.txt</td>
+      <td>https://www.snirh.gov.br/hidrotelemetria/Estacoes.aspx</td>
+      <td>369.0</td>
+      <td>2024-05-02 23:15:00</td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>event_export_validates_guaiba_peak_context_not_ipanema_station</td>
+      <td>validation_only_station_not_currently_modeled</td>
+    </tr>
+  </tbody>
+</table>
+      <h3>ANA event station relationship audit</h3>
+      <p class="small">This table separates nearest modeled gauge by distance from the documented candidate hydrological relationship. Candidate rows still require basin/topology documentation before becoming features.</p>
+      <table class="dataframe data-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Event ANA/RHN code</th>
+      <th>Event river</th>
+      <th>Context</th>
+      <th>Nearest modeled code</th>
+      <th>Nearest stations</th>
+      <th>Nearest km</th>
+      <th>Candidate stations</th>
+      <th>Candidate gauges</th>
+      <th>Relationship</th>
+      <th>Decision</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>87270000</td>
+      <td>RIO CAI</td>
+      <td>Rio Cai</td>
+      <td>87450100</td>
+      <td>A801</td>
+      <td>45.2</td>
+      <td>B817,B818</td>
+      <td>87150000,87160000</td>
+      <td>downstream_same_rio_cai</td>
+      <td>candidate_for_basin_aware_feature_after_topology_documentation</td>
+    </tr>
+    <tr>
+      <td>86510000</td>
+      <td>RIO TAQUARI</td>
+      <td>Rio Taquari</td>
+      <td>86472000</td>
+      <td>A840</td>
+      <td>18.1</td>
+      <td>A840</td>
+      <td>86472000</td>
+      <td>downstream_same_taquari_antas_basin</td>
+      <td>candidate_for_basin_aware_feature_after_topology_documentation</td>
+    </tr>
+    <tr>
+      <td>85900000</td>
+      <td>RIO JACUI</td>
+      <td>Rio Jacui</td>
+      <td>85438000</td>
+      <td>A803</td>
+      <td>98.1</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>guaiba_basin_context_no_current_jacui_model</td>
+      <td>validation_context_only_until_jacui_mapping_exists</td>
+    </tr>
+    <tr>
+      <td>87380000</td>
+      <td>RIO DOS SINOS</td>
+      <td>Rio dos Sinos</td>
+      <td>87160000</td>
+      <td>B818</td>
+      <td>41.9</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>guaiba_basin_context_no_current_sinos_model</td>
+      <td>validation_context_only_until_sinos_mapping_exists</td>
+    </tr>
+    <tr>
+      <td>87444000</td>
+      <td>RIO GUAIBA</td>
+      <td>Guaiba / Porto Alegre</td>
+      <td>87450100</td>
+      <td>A801</td>
+      <td>4.6</td>
+      <td>B807,B825</td>
+      <td>87460120</td>
+      <td>nearby_same_guaiba_different_station</td>
+      <td>cross_check_only_not_replacement_for_ipanema</td>
+    </tr>
+    <tr>
+      <td>87450004</td>
+      <td>RIO GUAIBA</td>
+      <td>Guaiba / Porto Alegre</td>
+      <td>87450100</td>
+      <td>A801</td>
+      <td>3.8</td>
+      <td>B807,B825</td>
+      <td>87460120</td>
+      <td>nearby_same_guaiba_different_station</td>
+      <td>cross_check_only_not_replacement_for_ipanema</td>
+    </tr>
+  </tbody>
+</table>
+      <h3>Candidate event-context feature coverage</h3>
+      <p class="small">These are leakage-safe same-day and trailing-window river-level context features generated from documented relationships. They are not included in the current trained model because they have no training-period coverage.</p>
+      <table class="dataframe data-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Model station</th>
+      <th>Event code</th>
+      <th>Event station</th>
+      <th>River</th>
+      <th>Relationship</th>
+      <th>Context days</th>
+      <th>Joinable days</th>
+      <th>Feature days</th>
+      <th>Peak cm</th>
+      <th>Decision</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>B807</td>
+      <td>87444000</td>
+      <td>USINA DO GASOMETRO</td>
+      <td>RIO GUAIBA</td>
+      <td>nearby_same_guaiba_different_station</td>
+      <td>100</td>
+      <td>100</td>
+      <td>108</td>
+      <td>535.0</td>
+      <td>cross_check_only_not_replacement_for_ipanema</td>
+    </tr>
+    <tr>
+      <td>A840</td>
+      <td>86510000</td>
+      <td>MUCUM</td>
+      <td>RIO TAQUARI</td>
+      <td>downstream_same_taquari_antas_basin</td>
+      <td>71</td>
+      <td>71</td>
+      <td>71</td>
+      <td>2,557.0</td>
+      <td>candidate_for_basin_aware_feature_after_topology_documentation</td>
+    </tr>
+    <tr>
+      <td>B807</td>
+      <td>87450004</td>
+      <td>CAIS MAUA C6</td>
+      <td>RIO GUAIBA</td>
+      <td>nearby_same_guaiba_different_station</td>
+      <td>8</td>
+      <td>8</td>
+      <td>108</td>
+      <td>369.0</td>
+      <td>cross_check_only_not_replacement_for_ipanema</td>
+    </tr>
+    <tr>
+      <td>B817</td>
+      <td>87270000</td>
+      <td>PASSO MONTENEGRO</td>
+      <td>RIO CAI</td>
+      <td>downstream_same_rio_cai</td>
+      <td>24</td>
+      <td>0</td>
+      <td>0</td>
+      <td>901.0</td>
+      <td>candidate_for_basin_aware_feature_after_topology_documentation</td>
+    </tr>
+    <tr>
+      <td>B818</td>
+      <td>87270000</td>
+      <td>PASSO MONTENEGRO</td>
+      <td>RIO CAI</td>
+      <td>downstream_same_rio_cai</td>
+      <td>24</td>
+      <td>0</td>
+      <td>0</td>
+      <td>901.0</td>
+      <td>candidate_for_basin_aware_feature_after_topology_documentation</td>
+    </tr>
+    <tr>
+      <td>B825</td>
+      <td>87444000</td>
+      <td>USINA DO GASOMETRO</td>
+      <td>RIO GUAIBA</td>
+      <td>nearby_same_guaiba_different_station</td>
+      <td>100</td>
+      <td>0</td>
+      <td>0</td>
+      <td>535.0</td>
+      <td>cross_check_only_not_replacement_for_ipanema</td>
+    </tr>
+    <tr>
+      <td>B825</td>
+      <td>87450004</td>
+      <td>CAIS MAUA C6</td>
+      <td>RIO GUAIBA</td>
+      <td>nearby_same_guaiba_different_station</td>
+      <td>8</td>
+      <td>0</td>
+      <td>0</td>
+      <td>369.0</td>
+      <td>cross_check_only_not_replacement_for_ipanema</td>
+    </tr>
+  </tbody>
+</table>
+      <h3>Historical event-station coverage audit</h3>
+      <p class="small">This audit checks whether local event-export stations also have historical daily rows or cache records before the training cutoff. ServiceANA cache history is now staged for some event stations, but these stations remain outside the trained model until basin relationships and leakage-safe feature design are reviewed.</p>
+      <table class="dataframe data-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th>ANA/RHN code</th>
+      <th>Event station</th>
+      <th>Basin/context</th>
+      <th>Event days</th>
+      <th>Historical train rows</th>
+      <th>Cache days</th>
+      <th>Cache train days</th>
+      <th>Context train rows</th>
+      <th>Candidate INMET</th>
+      <th>Relationship</th>
+      <th>Decision</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>87444000</td>
+      <td>USINA DO GASOMETRO</td>
+      <td>Guaiba / Porto Alegre</td>
+      <td>100</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>B807,B825</td>
+      <td>nearby_same_guaiba_different_station</td>
+      <td>event_window_only_not_training_feature</td>
+    </tr>
+    <tr>
+      <td>87450004</td>
+      <td>CAIS MAUA C6</td>
+      <td>Guaiba / Porto Alegre</td>
+      <td>8</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>B807,B825</td>
+      <td>nearby_same_guaiba_different_station</td>
+      <td>event_window_only_not_training_feature</td>
+    </tr>
+    <tr>
+      <td>85900000</td>
+      <td>RIO PARDO</td>
+      <td>Rio Jacui</td>
+      <td>71</td>
+      <td>0</td>
+      <td>2,161</td>
+      <td>1,461</td>
+      <td>0</td>
+      <td>NaN</td>
+      <td>guaiba_basin_context_no_current_jacui_model</td>
+      <td>serviceana_history_available_not_modeled_feature</td>
+    </tr>
+    <tr>
+      <td>86510000</td>
+      <td>MUCUM</td>
+      <td>Rio Taquari</td>
+      <td>71</td>
+      <td>0</td>
+      <td>2,161</td>
+      <td>1,461</td>
+      <td>0</td>
+      <td>A840</td>
+      <td>downstream_same_taquari_antas_basin</td>
+      <td>serviceana_history_available_not_modeled_feature</td>
+    </tr>
+    <tr>
+      <td>87270000</td>
+      <td>PASSO MONTENEGRO</td>
+      <td>Rio Cai</td>
+      <td>24</td>
+      <td>0</td>
+      <td>2,163</td>
+      <td>1,461</td>
+      <td>0</td>
+      <td>B817,B818</td>
+      <td>downstream_same_rio_cai</td>
+      <td>serviceana_history_available_not_modeled_feature</td>
+    </tr>
+    <tr>
+      <td>87380000</td>
+      <td>CAMPO BOM</td>
+      <td>Rio dos Sinos</td>
+      <td>71</td>
+      <td>0</td>
+      <td>2,192</td>
+      <td>1,461</td>
+      <td>0</td>
+      <td>NaN</td>
+      <td>guaiba_basin_context_no_current_sinos_model</td>
+      <td>serviceana_history_available_not_modeled_feature</td>
+    </tr>
+  </tbody>
+</table>
+      <h3>Staged historical basin-context features</h3>
+      <p class="small">These leakage-safe rolling context features are generated from ServiceANA daily caches only for documented candidate relationships with pre-cutoff coverage. They are staged artifacts, not current model inputs.</p>
+      <table class="dataframe data-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Model station</th>
+      <th>Source code</th>
+      <th>Source station</th>
+      <th>River</th>
+      <th>Relationship</th>
+      <th>Context days</th>
+      <th>Train days</th>
+      <th>Feature train days</th>
+      <th>Peak cm</th>
+      <th>Decision</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>A840</td>
+      <td>86510000</td>
+      <td>MUCUM</td>
+      <td>RIO TAQUARI</td>
+      <td>downstream_same_taquari_antas_basin</td>
+      <td>2,161</td>
+      <td>1,461</td>
+      <td>1,461</td>
+      <td>2,611.0</td>
+      <td>staged_not_model_feature</td>
+    </tr>
+    <tr>
+      <td>B817</td>
+      <td>87270000</td>
+      <td>PASSO MONTENEGRO</td>
+      <td>RIO CAI</td>
+      <td>downstream_same_rio_cai</td>
+      <td>2,163</td>
+      <td>0</td>
+      <td>0</td>
+      <td>1,002.0</td>
+      <td>staged_not_model_feature</td>
+    </tr>
+    <tr>
+      <td>B818</td>
+      <td>87270000</td>
+      <td>PASSO MONTENEGRO</td>
+      <td>RIO CAI</td>
+      <td>downstream_same_rio_cai</td>
+      <td>2,163</td>
+      <td>0</td>
+      <td>0</td>
+      <td>1,002.0</td>
+      <td>staged_not_model_feature</td>
+    </tr>
+  </tbody>
+</table>
+      <h3>Basin-context model experiment</h3>
+      <p class="small">This experiment tests only the staged Mucum/Taquari to A840 context features. It remains outside production because the May/2024 F1 gate regressed.</p>
+      <table class="dataframe data-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Split</th>
+      <th>Candidate F1</th>
+      <th>Current F1</th>
+      <th>Delta F1</th>
+      <th>Candidate AP</th>
+      <th>Current AP</th>
+      <th>Delta AP</th>
+      <th>Decision</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>validation</td>
+      <td>0.0654</td>
+      <td>0.0658</td>
+      <td>-0.0004</td>
+      <td>0.0360</td>
+      <td>0.0294</td>
+      <td>0.0067</td>
+      <td>rejected_keep_staged_not_model_feature</td>
+    </tr>
+    <tr>
+      <td>test</td>
+      <td>0.0432</td>
+      <td>0.0313</td>
+      <td>0.0119</td>
+      <td>0.0166</td>
+      <td>0.0147</td>
+      <td>0.0019</td>
+      <td>rejected_keep_staged_not_model_feature</td>
+    </tr>
+    <tr>
+      <td>may_2024</td>
+      <td>0.0745</td>
+      <td>0.0706</td>
+      <td>0.0039</td>
+      <td>0.0336</td>
+      <td>0.0322</td>
+      <td>0.0014</td>
+      <td>rejected_keep_staged_not_model_feature</td>
+    </tr>
+  </tbody>
+</table>
+      <p><a class="action-link" href="river_scenario_simulator.html">Open the conceptual river scenario simulator</a></p>
+    </section>
+
+    <section>
+      <h2>Model Evaluation</h2>
+      <p>The current best validation model is <strong>Random Forest</strong>. It detects a share of future disaster-record windows, but the rare target leads to many false positives.</p>
+      <div class="grid">
+        
+    <figure class="figure">
+      <img src="figures/model_precision_recall_curve.png" alt="Precision-recall curve">
+      <figcaption><strong>Precision-recall curve</strong><span>Average precision remains low, which is expected for this rare proxy target.</span></figcaption>
+    </figure>
+    
+        
+    <figure class="figure">
+      <img src="figures/model_test_confusion_matrix.png" alt="Test confusion matrix">
+      <figcaption><strong>Test confusion matrix</strong><span>Out-of-time test performance at the validation-selected threshold.</span></figcaption>
+    </figure>
+    
+        
+    <figure class="figure">
+      <img src="figures/model_test_probability_distribution.png" alt="Probability distribution">
+      <figcaption><strong>Probability distribution</strong><span>Predicted probability distribution for flood and non-flood target windows in the test split.</span></figcaption>
+    </figure>
+    
+        
+    <figure class="figure">
+      <img src="figures/model_permutation_importance.png" alt="Permutation importance">
+      <figcaption><strong>Permutation importance</strong><span>Rain accumulation and climate/station context currently dominate validation signal.</span></figcaption>
+    </figure>
+    
+      </div>
+      <h3>Model metrics</h3>
+      <table class="dataframe data-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th>split</th>
+      <th>rows</th>
+      <th>positives</th>
+      <th>precision_flood</th>
+      <th>recall_flood</th>
+      <th>f1_flood</th>
+      <th>average_precision</th>
+      <th>false_positives</th>
+      <th>false_negatives</th>
+      <th>true_positives</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>test</td>
+      <td>3,652</td>
+      <td>33</td>
+      <td>1.7%</td>
+      <td>30.3%</td>
+      <td>3.1%</td>
+      <td>1.5%</td>
+      <td>596</td>
+      <td>23</td>
+      <td>10</td>
+    </tr>
+    <tr>
+      <td>validation</td>
+      <td>3,267</td>
+      <td>54</td>
+      <td>3.5%</td>
+      <td>70.4%</td>
+      <td>6.6%</td>
+      <td>2.9%</td>
+      <td>1,063</td>
+      <td>16</td>
+      <td>38</td>
+    </tr>
+  </tbody>
+</table>
+      <h3>Top model features</h3>
+      <table class="dataframe data-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Feature</th>
+      <th>AP decrease</th>
+      <th>Std</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>precip_7d</td>
+      <td>0.0064</td>
+      <td>0.0035</td>
+    </tr>
+    <tr>
+      <td>nino_index</td>
+      <td>0.0034</td>
+      <td>0.0020</td>
+    </tr>
+    <tr>
+      <td>precip_3d</td>
+      <td>0.0032</td>
+      <td>0.0010</td>
+    </tr>
+    <tr>
+      <td>river_level_7d_obs_count</td>
+      <td>0.0024</td>
+      <td>0.0006</td>
+    </tr>
+    <tr>
+      <td>temperature_c</td>
+      <td>0.0018</td>
+      <td>0.0011</td>
+    </tr>
+    <tr>
+      <td>humidity_pct</td>
+      <td>0.0018</td>
+      <td>0.0006</td>
+    </tr>
+    <tr>
+      <td>river_station_distance_km</td>
+      <td>0.0013</td>
+      <td>0.0010</td>
+    </tr>
+    <tr>
+      <td>precip_saturation</td>
+      <td>0.0011</td>
+      <td>0.0005</td>
+    </tr>
+    <tr>
+      <td>precip_30d</td>
+      <td>0.0010</td>
+      <td>0.0016</td>
+    </tr>
+    <tr>
+      <td>precip_14d</td>
+      <td>0.0010</td>
+      <td>0.0009</td>
+    </tr>
+  </tbody>
+</table>
+      <h3>Baseline guardrail</h3>
+      <p>The hybrid disaster/high-water policy uses thresholds calibrated on Jan-Apr 2024 validation data, then applies them to validation, test, and May 2024. It beats the best simple rainfall baseline by F1 in these checks, but still has many false positives.</p>
+      <table class="dataframe data-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Split</th>
+      <th>Best rain baseline</th>
+      <th>Rain F1</th>
+      <th>Current F1</th>
+      <th>Hybrid F1</th>
+      <th>Hybrid precision</th>
+      <th>Hybrid recall</th>
+      <th>Hybrid FP</th>
+      <th>Hybrid FN</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>validation</td>
+      <td>precip_3d</td>
+      <td>4.3%</td>
+      <td>6.6%</td>
+      <td>6.5%</td>
+      <td>3.4%</td>
+      <td>74.1%</td>
+      <td>1,129</td>
+      <td>14</td>
+    </tr>
+    <tr>
+      <td>test</td>
+      <td>precip_3d</td>
+      <td>3.2%</td>
+      <td>3.1%</td>
+      <td>4.2%</td>
+      <td>2.2%</td>
+      <td>51.5%</td>
+      <td>763</td>
+      <td>16</td>
+    </tr>
+    <tr>
+      <td>may_2024</td>
+      <td>precip_14d</td>
+      <td>8.1%</td>
+      <td>7.1%</td>
+      <td>9.3%</td>
+      <td>4.9%</td>
+      <td>90.9%</td>
+      <td>193</td>
+      <td>1</td>
+    </tr>
+  </tbody>
+</table>
+    </section>
+
+    <section>
+      <h2>Latest Risk Ranking With Observed River Level</h2>
+      <p>This ranking uses the latest available row per station where ANA river level is observed, avoiding the ambiguity of scores based on imputed cota. The age columns show how far each row is from the latest date available anywhere in the project data.</p>
+      <table class="dataframe data-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Date</th>
+      <th>Age days</th>
+      <th>Freshness</th>
+      <th>Station</th>
+      <th>Municipality</th>
+      <th>River</th>
+      <th>7-day rain</th>
+      <th>River cm</th>
+      <th>Flood probability</th>
+      <th>Flag</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>2025-12-31</td>
+      <td>151</td>
+      <td>stale_32_180_days</td>
+      <td>B818</td>
+      <td>CAXIAS DO SUL</td>
+      <td>RIO CAI</td>
+      <td>115.6</td>
+      <td>190.0</td>
+      <td>2.7%</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <td>2025-12-31</td>
+      <td>151</td>
+      <td>stale_32_180_days</td>
+      <td>B841</td>
+      <td>TORRES</td>
+      <td>RIO TRES FORQUILHAS</td>
+      <td>53.3</td>
+      <td>254.0</td>
+      <td>2.3%</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <td>2025-12-31</td>
+      <td>151</td>
+      <td>stale_32_180_days</td>
+      <td>B817</td>
+      <td>CAXIAS DO SUL</td>
+      <td>RIO CAI</td>
+      <td>67.9</td>
+      <td>141.0</td>
+      <td>2.0%</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <td>2025-12-31</td>
+      <td>151</td>
+      <td>stale_32_180_days</td>
+      <td>A801</td>
+      <td>PORTO ALEGRE</td>
+      <td>ARROIO DILUVIO</td>
+      <td>57.1</td>
+      <td>42.0</td>
+      <td>1.7%</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <td>2025-12-31</td>
+      <td>151</td>
+      <td>stale_32_180_days</td>
+      <td>B825</td>
+      <td>PORTO ALEGRE</td>
+      <td>RIO GUAIBA</td>
+      <td>29.8</td>
+      <td>82.0</td>
+      <td>0.7%</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>2025-12-31</td>
+      <td>151</td>
+      <td>stale_32_180_days</td>
+      <td>A827</td>
+      <td>BAGE</td>
+      <td>RIO NEGRO</td>
+      <td>40.4</td>
+      <td>210.0</td>
+      <td>0.0%</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>2025-12-31</td>
+      <td>151</td>
+      <td>stale_32_180_days</td>
+      <td>A802</td>
+      <td>RIO GRANDE</td>
+      <td>LAGOA DOS PATOS</td>
+      <td>8.0</td>
+      <td>86.0</td>
+      <td>0.0%</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>2025-12-31</td>
+      <td>151</td>
+      <td>stale_32_180_days</td>
+      <td>B827</td>
+      <td>BAGE</td>
+      <td>RIO NEGRO</td>
+      <td>28.2</td>
+      <td>210.0</td>
+      <td>0.0%</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>2025-10-31</td>
+      <td>212</td>
+      <td>stale_over_180_days</td>
+      <td>A852</td>
+      <td>SAO LUIZ GONZAGA</td>
+      <td>RIO PIRATINI</td>
+      <td>-</td>
+      <td>230.0</td>
+      <td>0.3%</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>2025-10-31</td>
+      <td>212</td>
+      <td>stale_over_180_days</td>
+      <td>A809</td>
+      <td>URUGUAIANA</td>
+      <td>RIO URUGUAI</td>
+      <td>-</td>
+      <td>465.0</td>
+      <td>0.3%</td>
+      <td>0</td>
+    </tr>
+  </tbody>
+</table>
+    </section>
+
+    <section>
+      <h2>Limitations and Next Work</h2>
+      <ul>
+        <li>The target is a municipal disaster-record proxy, not direct exceedance of official flood stage.</li>
+        <li>Nearest-gauge matching is useful but should be replaced with basin-aware station-to-gauge relationships.</li>
+        <li>Official flood-stage thresholds are integrated where documented, but most mapped gauges still use statistical fallback thresholds.</li>
+        <li>The current model is tuned for recall and should not be represented as an emergency alert product.</li>
+      </ul>
+    </section>
+
+    <footer>
+      Generated from local project artifacts in <code>outputs/</code>. Rebuild with <code>python flood_report.py --project-root . --output-dir outputs</code>.
+    </footer>
+  </main>
+</body>
+</html>

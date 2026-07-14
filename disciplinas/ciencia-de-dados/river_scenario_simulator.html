@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>River Scenario Simulator</title>
+  <style>
+    :root {
+      --ink: #17212b;
+      --muted: #52616f;
+      --line: #d7dde3;
+      --panel: #f6f8fa;
+      --water: #1f78b4;
+      --deep: #0b4f71;
+      --warning: #d95f02;
+      --danger: #b00020;
+      --safe: #2b8a3e;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      font: 14px/1.45 Arial, Helvetica, sans-serif;
+      background: #fff;
+    }
+    header {
+      padding: 26px 32px 18px;
+      border-bottom: 1px solid var(--line);
+      background: #f7fbff;
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: 28px;
+      line-height: 1.15;
+      letter-spacing: 0;
+    }
+    header p {
+      margin: 0;
+      max-width: 1040px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+    main {
+      display: grid;
+      grid-template-columns: minmax(270px, 340px) minmax(0, 1fr);
+      min-height: calc(100vh - 94px);
+    }
+    aside {
+      border-right: 1px solid var(--line);
+      background: var(--panel);
+      padding: 18px;
+    }
+    .stage {
+      position: relative;
+      min-height: 620px;
+      padding: 18px;
+      background: #eaf1f5;
+    }
+    canvas {
+      width: 100%;
+      height: min(74vh, 720px);
+      min-height: 520px;
+      display: block;
+      border: 1px solid #cbd5df;
+      border-radius: 8px;
+      background: #e7edf2;
+    }
+    label {
+      display: block;
+      margin: 0 0 6px;
+      color: var(--muted);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+    }
+    select,
+    input[type="range"] {
+      width: 100%;
+    }
+    select {
+      min-height: 38px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: #fff;
+      color: var(--ink);
+      padding: 8px;
+    }
+    .control {
+      margin-bottom: 18px;
+    }
+    .cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 14px 0 18px;
+    }
+    .card {
+      min-height: 78px;
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 8px;
+      padding: 10px;
+    }
+    .card span {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .card strong {
+      display: block;
+      margin-top: 4px;
+      font-size: 21px;
+    }
+    .status {
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 8px;
+      padding: 12px;
+      margin: 14px 0;
+    }
+    .status strong {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 16px;
+    }
+    .status.safe strong { color: var(--safe); }
+    .status.watch strong { color: var(--warning); }
+    .status.high strong { color: var(--danger); }
+    .small {
+      color: var(--muted);
+      font-size: 12px;
+      margin: 8px 0 0;
+    }
+    .legend {
+      position: absolute;
+      right: 30px;
+      bottom: 30px;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      border: 1px solid rgba(23, 33, 43, .12);
+      background: rgba(255, 255, 255, .88);
+      border-radius: 8px;
+      padding: 8px 10px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .key {
+      display: inline-flex;
+      gap: 5px;
+      align-items: center;
+    }
+    .swatch {
+      width: 14px;
+      height: 10px;
+      border-radius: 2px;
+      display: inline-block;
+    }
+    .city { background: #d8c7a3; }
+    .water { background: var(--water); }
+    .road { background: #7d8790; }
+    .footnote {
+      margin-top: 16px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+    @media (max-width: 860px) {
+      main { grid-template-columns: 1fr; }
+      aside { border-right: 0; border-bottom: 1px solid var(--line); }
+      canvas { height: 520px; }
+      .legend { position: static; margin-top: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>River Scenario Simulator</h1>
+    <p>Conceptual flood-spread view driven by the ANA high-water ranking. The drawing is a communication layer, not a hydraulic model or official inundation map.</p>
+  </header>
+  <main>
+    <aside>
+      <div class="control">
+        <label for="station">Station</label>
+        <select id="station"></select>
+      </div>
+      <div class="control">
+        <label for="scenario">Scenario level adjustment</label>
+        <input id="scenario" type="range" min="-150" max="300" step="5" value="0">
+        <p class="small"><span id="scenarioLabel">+0 cm</span> relative to the latest observed ANA cota.</p>
+      </div>
+      <div id="status" class="status safe"></div>
+      <div class="cards">
+        <div class="card"><span>River level</span><strong id="levelMetric">-</strong></div>
+        <div class="card"><span>High-water threshold</span><strong id="thresholdMetric">-</strong></div>
+        <div class="card"><span>Margin</span><strong id="marginMetric">-</strong></div>
+        <div class="card"><span>Model probability</span><strong id="probabilityMetric">-</strong></div>
+      </div>
+      <div class="cards">
+        <div class="card"><span>7-day rain</span><strong id="rain7Metric">-</strong></div>
+        <div class="card"><span>High-water history</span><strong id="historyMetric">-</strong></div>
+      </div>
+      <p class="footnote">Water spread is calculated from margin above the statistical high-water threshold and a synthetic slope from riverfront to inner city. Use it to explain risk, not to locate real affected streets.</p>
+    </aside>
+    <section class="stage">
+      <canvas id="scene" width="1280" height="760"></canvas>
+      <div class="legend">
+        <span class="key"><span class="swatch city"></span>urban blocks</span>
+        <span class="key"><span class="swatch road"></span>roads</span>
+        <span class="key"><span class="swatch water"></span>scenario water</span>
+      </div>
+    </section>
+  </main>
+  <script>
+    const stations = [{"date": "2023-11-28", "station_id": "A808", "station_name": "TORRES", "municipality": "TORRES", "river_station_name": "ITATI", "river_name": "RIO TRES FORQUILHAS", "precip_7d": 73.39999999994178, "precip_30d": 354.6000000000291, "river_level_cm": 436.0, "river_high_threshold_cm": 298.0, "river_level_margin_to_high_threshold_cm": 138.0, "river_high_probability_next_3d": 0.9161303786513983, "predicted_river_high_next_3d": 1, "modeled_days": 1306, "river_observed_days": 1306, "high_target_days": 127.0, "high_target_rate": 0.0972434915773353, "max_observed_river_level_cm": 504.0}, {"date": "2025-12-31", "station_id": "B841", "station_name": "TORRES", "municipality": "TORRES", "river_station_name": "ITATI", "river_name": "RIO TRES FORQUILHAS", "precip_7d": 53.3, "precip_30d": 188.0, "river_level_cm": 254.0, "river_high_threshold_cm": 298.0, "river_level_margin_to_high_threshold_cm": -44.0, "river_high_probability_next_3d": 0.2715914450306815, "predicted_river_high_next_3d": 1, "modeled_days": 77, "river_observed_days": 77, "high_target_days": 13.0, "high_target_rate": 0.1688311688311688, "max_observed_river_level_cm": 410.0}, {"date": "2025-12-31", "station_id": "A802", "station_name": "RIO GRANDE", "municipality": "RIO GRANDE", "river_station_name": "RIO GRANDE / REGATAS", "river_name": "LAGOA DOS PATOS", "precip_7d": 8.0, "precip_30d": 85.9, "river_level_cm": 86.0, "river_high_threshold_cm": 108.0, "river_level_margin_to_high_threshold_cm": -22.0, "river_high_probability_next_3d": 0.222314882410395, "predicted_river_high_next_3d": 1, "modeled_days": 2030, "river_observed_days": 2030, "high_target_days": 168.0, "high_target_rate": 0.0827586206896551, "max_observed_river_level_cm": 173.0}, {"date": "2025-12-31", "station_id": "B817", "station_name": "CAXIAS DO SUL CRIUVA", "municipality": "CAXIAS DO SUL", "river_station_name": "LINHA GONZAGA", "river_name": "RIO CAI", "precip_7d": 67.89999999999999, "precip_30d": 194.4, "river_level_cm": 141.0, "river_high_threshold_cm": 233.0999999999999, "river_level_margin_to_high_threshold_cm": -92.09999999999992, "river_high_probability_next_3d": 0.1345471093280813, "predicted_river_high_next_3d": 0, "modeled_days": 150, "river_observed_days": 150, "high_target_days": 11.0, "high_target_rate": 0.0733333333333333, "max_observed_river_level_cm": 325.0}, {"date": "2025-12-31", "station_id": "A801", "station_name": "PORTO ALEGRE JARDIM BOTANICO", "municipality": "PORTO ALEGRE", "river_station_name": "IPIRANGA", "river_name": "ARROIO DILUVIO", "precip_7d": 57.10000000000005, "precip_30d": 149.8, "river_level_cm": 42.0, "river_high_threshold_cm": 88.79999999999998, "river_level_margin_to_high_threshold_cm": -46.79999999999998, "river_high_probability_next_3d": 0.1193396616534208, "predicted_river_high_next_3d": 0, "modeled_days": 937, "river_observed_days": 937, "high_target_days": 45.0, "high_target_rate": 0.048025613660619, "max_observed_river_level_cm": 110.0}, {"date": "2025-10-31", "station_id": "A809", "station_name": "URUGUAIANA", "municipality": "URUGUAIANA", "river_station_name": "URUGUAIANA", "river_name": "RIO URUGUAI", "precip_7d": null, "precip_30d": null, "river_level_cm": 465.0, "river_high_threshold_cm": 850.0, "river_level_margin_to_high_threshold_cm": -385.0, "river_high_probability_next_3d": 0.1159710278326885, "predicted_river_high_next_3d": 0, "modeled_days": 1965, "river_observed_days": 1965, "high_target_days": 154.0, "high_target_rate": 0.0783715012722646, "max_observed_river_level_cm": 1236.0}, {"date": "2025-12-31", "station_id": "B818", "station_name": "CAXIAS DO SUL AEROPORTO", "municipality": "CAXIAS DO SUL", "river_station_name": "NOVA PALMIRA", "river_name": "RIO CAI", "precip_7d": 115.6, "precip_30d": 137.60000000000002, "river_level_cm": 190.0, "river_high_threshold_cm": 470.0, "river_level_margin_to_high_threshold_cm": -280.0, "river_high_probability_next_3d": 0.0756074132296844, "predicted_river_high_next_3d": 0, "modeled_days": 137, "river_observed_days": 137, "high_target_days": 0.0, "high_target_rate": 0.0, "max_observed_river_level_cm": 346.0}, {"date": "2025-02-28", "station_id": "A840", "station_name": "BENTO GONCALVES", "municipality": "BENTO GONCALVES", "river_station_name": "LINHA JOSE JULIO", "river_name": "RIO DAS ANTAS", "precip_7d": 13.8, "precip_30d": 33.99999999999999, "river_level_cm": 365.0, "river_high_threshold_cm": 750.0, "river_level_margin_to_high_threshold_cm": -385.0, "river_high_probability_next_3d": 0.0443489831651311, "predicted_river_high_next_3d": 0, "modeled_days": 1754, "river_observed_days": 1754, "high_target_days": 137.0, "high_target_rate": 0.0781071835803876, "max_observed_river_level_cm": 2485.0}, {"date": "2025-10-31", "station_id": "A852", "station_name": "SAO LUIZ GONZAGA", "municipality": "SAO LUIZ GONZAGA", "river_station_name": "PASSO SANTA MARIA", "river_name": "RIO PIRATINI", "precip_7d": null, "precip_30d": 66.6, "river_level_cm": 230.0, "river_high_threshold_cm": 607.0, "river_level_margin_to_high_threshold_cm": -377.0, "river_high_probability_next_3d": 0.0305746848109873, "predicted_river_high_next_3d": 0, "modeled_days": 2128, "river_observed_days": 2128, "high_target_days": 191.0, "high_target_rate": 0.0897556390977443, "max_observed_river_level_cm": 1432.0}, {"date": "2025-12-31", "station_id": "B825", "station_name": "PORTO ALEGRE BELEM NOVO", "municipality": "PORTO ALEGRE", "river_station_name": "IPANEMA", "river_name": "RIO GUAIBA", "precip_7d": 29.8, "precip_30d": 95.0, "river_level_cm": 82.0, "river_high_threshold_cm": 168.0, "river_level_margin_to_high_threshold_cm": -86.0, "river_high_probability_next_3d": 0.018412893865202, "predicted_river_high_next_3d": 0, "modeled_days": 131, "river_observed_days": 131, "high_target_days": 0.0, "high_target_rate": 0.0, "max_observed_river_level_cm": 148.0}, {"date": "2025-12-31", "station_id": "B827", "station_name": "BAGE CENTRO", "municipality": "BAGE", "river_station_name": "FAZENDA SAO JORGE", "river_name": "RIO NEGRO", "precip_7d": 28.2, "precip_30d": 81.0, "river_level_cm": 210.0, "river_high_threshold_cm": 480.0, "river_level_margin_to_high_threshold_cm": -270.0, "river_high_probability_next_3d": 0.0167613926348074, "predicted_river_high_next_3d": 0, "modeled_days": 119, "river_observed_days": 119, "high_target_days": 3.0, "high_target_rate": 0.0252100840336134, "max_observed_river_level_cm": 505.0}, {"date": "2024-12-31", "station_id": "B807", "station_name": "PORTO ALEGRE BELEM NOVO", "municipality": "PORTO ALEGRE", "river_station_name": "IPANEMA", "river_name": "RIO GUAIBA", "precip_7d": 19.00000000000003, "precip_30d": 226.4, "river_level_cm": 54.0, "river_high_threshold_cm": 168.0, "river_level_margin_to_high_threshold_cm": -114.0, "river_high_probability_next_3d": 0.0122019595892984, "predicted_river_high_next_3d": 0, "modeled_days": 488, "river_observed_days": 488, "high_target_days": 53.0, "high_target_rate": 0.1086065573770491, "max_observed_river_level_cm": 258.0}, {"date": "2025-12-31", "station_id": "A827", "station_name": "BAGE", "municipality": "BAGE", "river_station_name": "FAZENDA SAO JORGE", "river_name": "RIO NEGRO", "precip_7d": 40.39999999997089, "precip_30d": 137.79999999999998, "river_level_cm": 210.0, "river_high_threshold_cm": 480.0, "river_level_margin_to_high_threshold_cm": -270.0, "river_high_probability_next_3d": 0.0078396346831743, "predicted_river_high_next_3d": 0, "modeled_days": 2008, "river_observed_days": 2008, "high_target_days": 148.0, "high_target_rate": 0.0737051792828685, "max_observed_river_level_cm": 616.0}, {"date": "2024-11-30", "station_id": "A803", "station_name": "SANTA MARIA", "municipality": "SANTA MARIA", "river_station_name": "RESTINGA SECA", "river_name": "RIO VACACAI MIRIM", "precip_7d": 9.59999999988357, "precip_30d": 96.8000000000582, "river_level_cm": 170.0, "river_high_threshold_cm": 509.65, "river_level_margin_to_high_threshold_cm": -339.65, "river_high_probability_next_3d": 0.0038068354798248, "predicted_river_high_next_3d": 0, "modeled_days": 1014, "river_observed_days": 1014, "high_target_days": 128.0, "high_target_rate": 0.126232741617357, "max_observed_river_level_cm": 850.0}];
+    const select = document.getElementById('station');
+    const scenario = document.getElementById('scenario');
+    const scenarioLabel = document.getElementById('scenarioLabel');
+    const statusBox = document.getElementById('status');
+    const canvas = document.getElementById('scene');
+    const ctx = canvas.getContext('2d');
+
+    const metric = (id, value) => {
+      document.getElementById(id).textContent = value;
+    };
+    const cm = (value) => value === null || Number.isNaN(value) ? '-' : `${Math.round(value)} cm`;
+    const mm = (value) => value === null || Number.isNaN(value) ? '-' : `${Number(value).toFixed(1)} mm`;
+    const pct = (value) => value === null || Number.isNaN(value) ? '-' : `${(100 * Number(value)).toFixed(1)}%`;
+    const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
+
+    stations.forEach((station, index) => {
+      const option = document.createElement('option');
+      option.value = String(index);
+      option.textContent = `${station.station_id} - ${station.municipality} / ${station.river_name || 'river'}`;
+      select.appendChild(option);
+    });
+
+    function selectedStation() {
+      return stations[Number(select.value || 0)];
+    }
+
+    function currentScenario() {
+      const station = selectedStation();
+      const adjustment = Number(scenario.value);
+      const level = Number(station.river_level_cm || 0) + adjustment;
+      const threshold = Number(station.river_high_threshold_cm || 1);
+      const margin = level - threshold;
+      const spread = clamp(margin / Math.max(threshold * 0.55, 90), 0, 1);
+      const pressure = clamp(level / threshold, 0, 2.2);
+      return { station, adjustment, level, threshold, margin, spread, pressure };
+    }
+
+    function updateMetrics() {
+      const s = currentScenario();
+      const signed = s.adjustment > 0 ? `+${s.adjustment} cm` : `${s.adjustment} cm`;
+      scenarioLabel.textContent = signed;
+      metric('levelMetric', cm(s.level));
+      metric('thresholdMetric', cm(s.threshold));
+      metric('marginMetric', cm(s.margin));
+      metric('probabilityMetric', pct(s.station.river_high_probability_next_3d));
+      metric('rain7Metric', mm(s.station.precip_7d));
+      metric('historyMetric', `${Math.round(s.station.high_target_days || 0)} days`);
+
+      let status = 'Below high-water threshold';
+      let cls = 'safe';
+      if (s.margin >= 0 && s.margin < s.threshold * 0.25) {
+        status = 'High-water threshold reached';
+        cls = 'watch';
+      } else if (s.margin >= s.threshold * 0.25) {
+        status = 'Severe high-water scenario';
+        cls = 'high';
+      }
+      statusBox.className = `status ${cls}`;
+      statusBox.innerHTML = `<strong>${status}</strong><span>${s.station.municipality} / ${s.station.river_name || 'mapped river'} · latest data ${s.station.date || '-'}</span>`;
+    }
+
+    function drawRoad(x1, y1, x2, y2, width) {
+      ctx.strokeStyle = '#7d8790';
+      ctx.lineWidth = width;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(x1, y1);
+      ctx.lineTo(x2, y2);
+      ctx.stroke();
+      ctx.strokeStyle = 'rgba(255,255,255,.45)';
+      ctx.lineWidth = Math.max(1, width * .12);
+      ctx.beginPath();
+      ctx.moveTo(x1, y1);
+      ctx.lineTo(x2, y2);
+      ctx.stroke();
+    }
+
+    function drawBlocks(w, h, waterReach, time) {
+      const left = w * 0.24;
+      const top = h * 0.13;
+      const cellW = w * 0.095;
+      const cellH = h * 0.11;
+      const gap = w * 0.018;
+      for (let row = 0; row < 5; row += 1) {
+        for (let col = 0; col < 6; col += 1) {
+          const x = left + col * (cellW + gap);
+          const y = top + row * (cellH + gap * .7);
+          const floodSensitivity = clamp(1.15 - col * 0.16 + (row === 4 ? 0.09 : 0), 0.1, 1.2);
+          const localWater = clamp(waterReach * floodSensitivity - col * 0.055 + Math.sin(time / 650 + row) * 0.015, 0, 1);
+          ctx.fillStyle = row % 2 === 0 ? '#dccaa7' : '#d2bd94';
+          ctx.strokeStyle = '#b9aa8c';
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.roundRect(x, y, cellW, cellH, 5);
+          ctx.fill();
+          ctx.stroke();
+          if (localWater > 0.02) {
+            ctx.save();
+            ctx.beginPath();
+            ctx.roundRect(x, y, cellW, cellH, 5);
+            ctx.clip();
+            ctx.fillStyle = `rgba(31,120,180,${0.2 + localWater * 0.45})`;
+            ctx.fillRect(x, y + cellH * (1 - localWater), cellW, cellH * localWater);
+            ctx.restore();
+          }
+        }
+      }
+    }
+
+    function drawScene(time) {
+      const s = currentScenario();
+      const w = canvas.width;
+      const h = canvas.height;
+      ctx.clearRect(0, 0, w, h);
+
+      const sky = ctx.createLinearGradient(0, 0, 0, h);
+      sky.addColorStop(0, '#dfeaf1');
+      sky.addColorStop(0.58, '#edf2f5');
+      sky.addColorStop(1, '#d9e4e9');
+      ctx.fillStyle = sky;
+      ctx.fillRect(0, 0, w, h);
+
+      ctx.fillStyle = '#c9d3b2';
+      ctx.beginPath();
+      ctx.moveTo(0, h * 0.68);
+      ctx.bezierCurveTo(w * 0.28, h * 0.58, w * 0.55, h * 0.63, w, h * 0.52);
+      ctx.lineTo(w, h);
+      ctx.lineTo(0, h);
+      ctx.closePath();
+      ctx.fill();
+
+      drawRoad(w * 0.22, h * 0.12, w * 0.88, h * 0.62, 20);
+      drawRoad(w * 0.18, h * 0.42, w * 0.94, h * 0.32, 16);
+      drawRoad(w * 0.36, h * 0.10, w * 0.39, h * 0.76, 15);
+      drawRoad(w * 0.62, h * 0.14, w * 0.66, h * 0.71, 15);
+
+      const overflowReach = s.spread;
+      drawBlocks(w, h, overflowReach, time);
+
+      const riverWidth = w * (0.17 + overflowReach * 0.2);
+      const wave = Math.sin(time / 520) * 8;
+      const riverGradient = ctx.createLinearGradient(0, 0, riverWidth, 0);
+      riverGradient.addColorStop(0, '#0b4f71');
+      riverGradient.addColorStop(1, '#1f78b4');
+      ctx.fillStyle = riverGradient;
+      ctx.beginPath();
+      ctx.moveTo(0, h);
+      ctx.lineTo(0, 0);
+      ctx.bezierCurveTo(
+        riverWidth * .7,
+        h * .11 + wave,
+        riverWidth * .55,
+        h * .42 - wave,
+        riverWidth,
+        h
+      );
+      ctx.closePath();
+      ctx.fill();
+
+      if (overflowReach > 0) {
+        ctx.fillStyle = `rgba(31,120,180,${0.16 + overflowReach * 0.26})`;
+        ctx.beginPath();
+        ctx.moveTo(riverWidth * .75, h);
+        ctx.bezierCurveTo(
+          w * (0.28 + overflowReach * 0.12),
+          h * (0.84 - overflowReach * 0.45),
+          w * (0.56 + overflowReach * 0.18),
+          h * (0.78 - overflowReach * 0.34),
+          w * (0.83 + overflowReach * 0.08),
+          h * (0.66 - overflowReach * 0.18)
+        );
+        ctx.lineTo(w, h);
+        ctx.closePath();
+        ctx.fill();
+      }
+
+      ctx.strokeStyle = 'rgba(255,255,255,.65)';
+      ctx.lineWidth = 2;
+      for (let i = 0; i < 8; i += 1) {
+        const y = h * (.12 + i * .105) + Math.sin(time / 420 + i) * 6;
+        ctx.beginPath();
+        ctx.moveTo(12, y);
+        ctx.bezierCurveTo(w * .06, y - 13, w * .12, y + 13, riverWidth * .82, y);
+        ctx.stroke();
+      }
+
+      ctx.fillStyle = 'rgba(255,255,255,.92)';
+      ctx.strokeStyle = 'rgba(23,33,43,.12)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.roundRect(w * .64, h * .05, w * .31, h * .16, 8);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = '#17212b';
+      ctx.font = 'bold 24px Arial';
+      ctx.fillText(`${s.station.station_id} · ${s.station.municipality}`, w * .66, h * .105);
+      ctx.font = '15px Arial';
+      ctx.fillStyle = '#52616f';
+      ctx.fillText(`${s.station.river_name || 'mapped river'} · simulated cota ${cm(s.level)}`, w * .66, h * .145);
+      ctx.fillText(`Threshold ${cm(s.threshold)} · margin ${cm(s.margin)}`, w * .66, h * .178);
+
+      requestAnimationFrame(drawScene);
+    }
+
+    select.addEventListener('change', () => {
+      scenario.value = '0';
+      updateMetrics();
+    });
+    scenario.addEventListener('input', updateMetrics);
+    updateMetrics();
+    requestAnimationFrame(drawScene);
+  </script>
+</body>
+</html>
