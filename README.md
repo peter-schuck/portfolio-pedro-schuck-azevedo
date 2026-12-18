@@ -9,7 +9,6 @@ Cada pasta representa uma disciplina cursada, contendo código, documentação e
 
 Demonstrar o desenvolvimento de competências em:
 - **Técnicas de Programação e Engenharia de Software**
-- **Arquitetura e Teste de Sistemas**
 - **Colaboração e Soft Skills**
 - **Resolução de Problemas Reais com Base Científica**
 
@@ -17,7 +16,6 @@ Demonstrar o desenvolvimento de competências em:
 
 ## 📚 Estrutura
 - `disciplinas/`: pastas separadas por disciplina.
-- `assets/`: materiais complementares (imagens, slides, relatórios).
 - Cada disciplina contém um `README.md` com:
   - Problema resolvido
   - Arquitetura e tecnologias
