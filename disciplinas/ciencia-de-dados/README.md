@@ -16,7 +16,7 @@ Decisões técnicas e a estrutura do sistema:
 - Linguagens utilizadas: Python
 - Principais bibliotecas empregadas: Pandas, NumPy, Scikit Learn e Altair
 - Fontes dos dados: INMET, ANA, IBGE
-- Modelos de Classificação testados: Regressão Linear, Random Forest, XGBoost, LightGBM, CatBoost e LSTM
+- Modelos de Classificação testados: Regressão Logística, Random Forest, XGBoost, LightGBM, CatBoost e LSTM
 - Métricas de avaliação usadas: F1-score, Average Precision, ROC-AUC, Recall, Precision
 
 ---
