@@ -1,6 +1,7 @@
 # 🧩 Engenharia de Software
 **Período:** 2026/2  
 **Projeto:** Plataforma de Extensão Universitária <nome a>
+  
 **Professor(a):** Letícia dos Santos Machado
 
 ---
