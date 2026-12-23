@@ -1,6 +1,6 @@
 # 🧩 Engenharia de Software
 **Período:** 2026/2  
-**Projeto:** Plataforma de Extensão Universitária
+**Projeto:** Plataforma de Extensão Universitária <a>
 **Professor(a):** Letícia dos Santos Machado
 
 ---
@@ -11,7 +11,7 @@ Desenvolver um protótipo de alta fidelidade para uma plataforma de extensão un
 ---
 
 ## 🏗️ Arquitetura e Tecnologias
-
+Decisões técnicas e a estrutura do sistema:
 - Linguagens utilizadas: HTML, CSS e JavaScript
 - Modelo de Ciclo de Vida: Incremental
 - Arquitetura: Single Page Application em camadas
@@ -21,7 +21,7 @@ Desenvolver um protótipo de alta fidelidade para uma plataforma de extensão un
 ---
 
 ## 🧱 Boas práticas aplicadas
-Liste práticas de Engenharia de Software seguidas neste projeto:
+Práticas de Engenharia de Software seguidas neste projeto:
 - Comentários descritivos ao longo do código
 - Uso de testes automatizados para verificação
 - Documentação com distintos diagramas UML
@@ -40,7 +40,7 @@ Reflexão pessoal sobre como contribuiu no projeto:
 
 ## 🧪 Exemplos de Código
 
-```html
+```css
 /* Result of checking a code for the current coordinator (activityId = the one being edited, if any) */
 function checkRegistro(code, activityId) {
   const r = REGISTRO[code];
