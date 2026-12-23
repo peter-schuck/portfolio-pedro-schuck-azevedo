@@ -1,80 +1,83 @@
-# 🧩 <Nome da Disciplina>
-**Período:** 2025/1  
-**Projeto:** <Nome do projeto ou atividade principal>  
-**Professor(a):** <Nome do professor>
+# 🧩 Engenharia de Software
+**Período:** 2026/2  
+**Projeto:** Plataforma de Extensão Universitária
+**Professor(a):** Letícia dos Santos Machado
 
 ---
 
 ## 🎯 Problema a ser resolvido
-Descreva brevemente o problema que o projeto aborda.
-
-> Exemplo: Desenvolver um sistema web para gerenciamento de tarefas colaborativas, com controle de usuários e prazos.
+Desenvolver um protótipo de alta fidelidade para uma plataforma de extensão universitária que permita pesquisa e filtro, cadastro e inscrição em atividades de extensão.
 
 ---
 
 ## 🏗️ Arquitetura e Tecnologias
-Explique as decisões técnicas e a estrutura do sistema:
-- Linguagens e frameworks utilizados
-- Padrões de projeto aplicados
-- Estrutura de pastas e responsabilidades
-- Estratégias de testes e verificação
-- Integração contínua / automação
 
-*(Adicione diagramas UML ou imagens na pasta [`docs/`](./docs))*  
+- Linguagens utilizadas: HTML, CSS e JavaScript
+- Modelo de Ciclo de Vida: Incremental
+- Arquitetura: Single Page Application em camadas
+- Testes: Classes de equivalência e valores limite
+- Método de correção das funcionalidades: Spec Driven Development
 
 ---
 
 ## 🧱 Boas práticas aplicadas
 Liste práticas de Engenharia de Software seguidas neste projeto:
-- Versionamento semântico e commits descritivos
-- Testes automatizados
-- Documentação em Markdown
-- Princípios **SOLID**, **DRY**, **KISS**
-- Uso de ferramentas de linting, revisão e CI
+- Comentários descritivos ao longo do código
+- Uso de testes automatizados para verificação
+- Documentação com distintos diagramas UML
+- Benchmarking com soluções atuais de outras universidades
 
 ---
 
 ## 🤝 Soft Skills e Trabalho em Equipe
 Reflexão pessoal sobre como contribuiu no projeto:
-> - Liderei o grupo nas definições de arquitetura.  
-> - Trabalhei de forma autônoma na implementação de um módulo.  
-> - Busquei referências em artigos e repositórios open-source.  
-> - Organizei reuniões e apresentei progresso.
+> - Liderei o grupo na divisão e acompanhamento de tarefas.  
+> - Unifiquei os múltiplos casos de teste.  
+> - Revisei a coesão entre os artefatos produzidos.  
+> - Elaborei diagramas e redigi boa parte do relatório.
 
 ---
 
 ## 🧪 Exemplos de Código
 
-```java
-public double calcularDesconto(Produto p) {
-    return p.getPreco() * TAXA_DESCONTO;
+```html
+/* Result of checking a code for the current coordinator (activityId = the one being edited, if any) */
+function checkRegistro(code, activityId) {
+  const r = REGISTRO[code];
+  if (!code) return { ok: false, msg: 'Informe o código.' };
+  if (!r) return { ok: false, msg: `O código ${code} não existe no sistema de extensão da UFRGS.` };
+  if (r.situacao !== 'aprovado') return { ok: false, r, msg: `A atividade ${code} está com situação "${r.situacao}". Só atividades aprovadas podem ser publicadas.` };
+  if (r.coordId !== me()) return { ok: false, r, msg: `O código ${code} pertence a outro coordenador (${r.coordenador}).` };
+  const used = ACTIVITIES.find(a => a.cod === code && a.id !== activityId && a.status === 'published');
+  if (used) return { ok: false, r, msg: `O código ${code} já está em uso pela atividade publicada "${used.title}".` };
+  return { ok: true, r };
 }
 ```
 
 ---
 
 ## 📄 Documentação
-Consulte [`docs/`](./docs) para:
-- Diagramas UML  
-- Planejamento de testes  
-- Relatórios técnicos  
-- Slides de apresentação  
+Contida principalmente no relatório produzido ao longo do desenvolvimento do protótipo, que inclui artefatos gerados durante a análise de requisitos, definições de testes e arquitetura, experimentações e conclusões sobre o projeto. Além disso, é possível acessar os links com o código em si (1) e o próprio protótipo executando (2).
+
+- (1): https://github.com/arthurvrr/extensao-ufrgs-inf01127
+- (2): https://arthurvrr.github.io/extensao-ufrgs-inf01127/
 
 ---
 
 ## 📈 Resultados e Aprendizados
-- O que funcionou bem  
-- O que poderia melhorar  
-- Conceitos mais aplicados da disciplina  
+- O que funcionou bem
+    -  Estética geral do protótipo;
+    -  Divisão das tarefas entre os membros;
+    -  Redação colaborativa do relatório.
+- O que poderia melhorar
+    - Revisão mais meticulosa por todos participantes;
+    - Integração com uma base de dados real;
+    - Simplificar acúmulo de informações nas telas.
+- Conceitos mais aplicados da disciplina
+    - Construção de Diagramas UML;
+    - Especificações e análise dos requisitos;
+    - Definições arquiteturais e de teste.
 - Lições para projetos futuros
-
-## 🪶 Sugestão de boas práticas no GitHub
-
-- **Commits claros e frequentes:** use mensagens do tipo  
-  `feat: adiciona módulo de autenticação`  
-  `fix: corrige bug no cálculo de desconto`
-- **Branches por feature:** `feature/login-page`, `test/api-endpoints`
-- **README com badges:**  
-  [![Build](https://img.shields.io/badge/build-passing-brightgreen)]() [![License](https://img.shields.io/badge/license-MIT-blue)]()
-- **Tag de releases:** `v1.0`, `v2.0`
-- **GitHub Pages opcional:** publique o portfólio em formato visual (HTML/Markdown).
+    - Manter uma comunicação mais ativa entre os integrantes;
+    - Esclarecer detalhes ambíguos do projeto desde cedo;
+    - Unir as distintas partes produzidas com mais frequência.
