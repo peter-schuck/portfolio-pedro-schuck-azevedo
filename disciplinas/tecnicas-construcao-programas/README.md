@@ -1,7 +1,6 @@
 # 🧩 Técnicas de Construção de Programas <Nome da Disciplina>
 **Período:** 2025/2  
-**Projeto:** Studify
-
+**Projeto:** Studify <Nome do projeto ou atividade principal>  
 **Professor(a):** Karina Kohl
 
 ---
