@@ -1,7 +1,7 @@
 # 🧩 Aprendizado de Máquina
 **Período:** 2026/2  
 **Projeto:** Dos Tabuleiros aos Dados Tabulares: O quanto as informações do jogo influenciam sua nota? <Nome do projeto ou atividade principal>  
-**Professor(a):** Mariana Recamonde Mendoza
+**Professora:** Mariana Recamonde Mendoza
 
 ---
 
@@ -70,10 +70,18 @@ Contida no relatório sobre o spot-checking realizado e model card do modelo fin
 
 ## 📈 Resultados e Aprendizados
 - O que funcionou bem
-    - a
+    - Construção do pipeline de pré-processamento;
+    - Uso de visualizações claras para demonstrar resultados;
+    - Treinamento dos modelos robusto e modularizado.
 - O que poderia melhorar
-    -  b 
+    - Análise mais aprofundada dos erros de predição;
+    - Criação de novas features com os atributos originais;
+    -  Investigação do desempenho interseccional entre atributos.
 - Conceitos mais aplicados da disciplina
-    -   c
+    - Realização de um Spot-Checking com diferentes algoritmos;
+    - Utilização do conjunto de teste apenas na avaliação do modelo final;
+    - Interpretação do modelo usando conceitos de explicabilidade em ML. 
 - Lições para projetos futuros
-    - d
+    - Definir o escopo e contexto do projeto desde cedo;
+    - Sempre delimitar as tarefas entre os integrantes do grupo;
+    - Revisar frequentemente as partes de todos os membros.
