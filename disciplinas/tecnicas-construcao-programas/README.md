@@ -74,7 +74,7 @@ tcp-20252-final-grupo-04/
 
 - Estratégias de testes e verificação: Testes unitários usando Junit e TDD
 
-- Diagrama UML: https://lucid.app/lucidchart/fd8c572a-eaba-4c25-a790-32c134a90f13/edit?view_items=x6O18qJcPzNJ&page=IYhW1RiEHMkl&invitationId=inv_ce44c2cb-6f27-4a37-bded-bc4249e2a028
+- Documentação utilizando diagramas UML
 
 ---
 
@@ -126,9 +126,11 @@ Consulte [`docs/`](./docs) no link a seguir para:
 - Relatórios técnicos  
 - Slides de apresentação  
 
-Fora isso, o link permite acessar o repositório com todo o código da aplicação, além de mais informações e detalhes sobre ela:
+Fora isso, o primeiro link abaixo permite acessar o repositório com todo o código da aplicação, além de mais informações e detalhes sobre ela, enquanto que o segundo leva diretamente ao diagrama de classes UML construído ao longo do projeto.
 
 [https://github.com/SW-Engineering-Courses-Karina-Kohl/tcp-20252-final-grupo-04](https://github.com/SW-Engineering-Courses-Karina-Kohl/tcp-20252-final-grupo-04.git)
+
+https://lucid.app/lucidchart/fd8c572a-eaba-4c25-a790-32c134a90f13/edit?view_items=x6O18qJcPzNJ&page=IYhW1RiEHMkl&invitationId=inv_ce44c2cb-6f27-4a37-bded-bc4249e2a028
 
 ---
 
