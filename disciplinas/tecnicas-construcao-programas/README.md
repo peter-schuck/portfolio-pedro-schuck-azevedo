@@ -7,7 +7,7 @@
 
 ## 🎯 Problema a ser resolvido
 
-Uma aplicação para estudantes universitários organizarem seu tempo livre para estudar para provas, trabalhos e outras atividades
+Uma aplicação para estudantes universitários organizarem seu tempo livre para estudar para provas, trabalhos e outras atividades.
 
 ---
 
