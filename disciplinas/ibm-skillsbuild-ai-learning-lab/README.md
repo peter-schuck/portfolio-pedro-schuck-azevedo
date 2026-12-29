@@ -6,7 +6,7 @@
 ---
 
 ## 🎯 Problema a ser resolvido
-Criar uma solução tecnológica que faça a prevenção e intervenção inteligente a fraudes bancárias de compras realizadas com cartões de crédito, trazendo mais segurança aos clientes.
+Criar um copiloto antifraude com IA integrado a um dashboard que analise transações de cartão de crédito, atribuindo um score de risco, explicando sua decisão e sugerindo uma ação, assim facilitando o trabalho de analistas de fraude bancária e trazendo mais segurança aos clientes.
 
 ---
 
